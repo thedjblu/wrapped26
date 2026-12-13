@@ -289,9 +289,20 @@
           <button type="button" id="close-drawer" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white text-xs font-bold">✕</button>
         </div>
 
-        <div>
-          <label class="block text-[11px] font-semibold uppercase tracking-wider text-white/60 mb-1">Display Handle</label>
-          <input id="edit-username" type="text" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/15 text-sm text-white focus:outline-none focus:border-pink-400" />
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-white/60 mb-1">Display Handle</label>
+            <input id="edit-username" type="text" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/15 text-sm text-white focus:outline-none focus:border-pink-400" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-white/60 mb-1">Slide Pace</label>
+            <select id="edit-slide-speed" class="w-full px-3 py-2 rounded-xl bg-[#1e1e2e] border border-white/15 text-sm text-white focus:outline-none focus:border-pink-400">
+              <option value="12000">12s · Standard</option>
+              <option value="16000" selected>16s · Chill (Default)</option>
+              <option value="22000">22s · Slow Read</option>
+              <option value="0">Manual Only (No Auto-Flip)</option>
+            </select>
+          </div>
         </div>
 
         <div>
@@ -312,8 +323,16 @@
         <!-- Slide Audio Customizer & 2026 Quick Presets -->
         <div class="p-3 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
           <div>
-            <label id="edit-song-label" class="block text-[11px] font-semibold uppercase tracking-wider text-cyan-300 mb-1">Slide Track Query (2026 Rotation)</label>
-            <input id="edit-song-query" type="text" placeholder="Artist - Track Title" class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/15 text-xs text-white focus:outline-none focus:border-cyan-400" />
+            <div class="grid grid-cols-3 gap-2">
+              <div class="col-span-2">
+                <label id="edit-song-label" class="block text-[11px] font-semibold uppercase tracking-wider text-cyan-300 mb-1">Slide Track Query (2026 Rotation)</label>
+                <input id="edit-song-query" type="text" placeholder="Artist - Track Title" class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/15 text-xs text-white focus:outline-none focus:border-cyan-400" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-amber-300 mb-1">Highlight (sec)</label>
+                <input id="edit-song-start" type="number" min="0" max="27" step="1" placeholder="8" class="w-full px-2.5 py-2 rounded-xl bg-black/40 border border-white/15 text-xs font-mono-code text-white focus:outline-none focus:border-amber-400" />
+              </div>
+            </div>
             <div class="flex flex-wrap gap-1.5 mt-2">
               <button type="button" data-preset-song="Samm Henshaw Don't Give It Up" data-preset-vibe="Warm Neo-Soul Rhodes" class="song-preset-btn px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-semibold text-white/85 transition">Samm - Don't Give It Up</button>
               <button type="button" data-preset-song="Olivia Dean Baby Steps" data-preset-vibe="Velvet R&B Groove" class="song-preset-btn px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-semibold text-white/85 transition">Olivia - Baby Steps</button>
@@ -416,6 +435,7 @@
           headline: "11,214 Plays of Pure Commitment",
           subtitle: "323 active days out of 345 through Dec 11. You didn’t just listen to music in 2026—you treated your scrobbler like a full-time shift.",
           songQuery: "Samm Henshaw Don't Give It Up",
+          startSec: 8,
           moodLabel: "Warm Neo-Soul Rhodes",
           stats: {
             totalScrobbles: 11214,
@@ -438,6 +458,7 @@
           headline: "Soulful Loyalty Meets Peak-Hour House",
           subtitle: "Samm Henshaw and Olivia Dean ruled the throne, while John Summit, ANOTR, and it’s murph kept the pulse moving.",
           songQuery: "Olivia Dean So Easy (To Fall In Love)",
+          startSec: 9,
           moodLabel: "Velvet R&B Groove",
           artists: [
             { rank: 1, name: "Samm Henshaw", plays: 870, note: "Undisputed #1" },
@@ -458,6 +479,7 @@
           headline: "Zero Skips Allowed",
           subtitle: "When you lock onto a Samm Henshaw record or a groove you love, 'skip' isn't in your vocabulary.",
           songQuery: "Samm Henshaw Sun and Moon",
+          startSec: 8,
           moodLabel: "Soulful Pocket",
           tracks: [
             { rank: 1, artist: "Samm Henshaw", title: "Don't Give It Up", plays: 42 },
@@ -539,6 +561,7 @@
           headline: "Zero Chill Detected",
           subtitle: "Normal people play an artist twice a day. You wake up, pick a target, and run a 70-play marathon.",
           songQuery: "Samm Henshaw Get Back",
+          startSec: 7,
           moodLabel: "Brass-Bounce Funk",
           binges: [
             {
@@ -570,6 +593,7 @@
           headline: "Noon Boss, Late-Night Lurker",
           subtitle: "Your biggest hour is 12:00 PM sharp, yet 1,391 scrobbles still happened between midnight and 5:00 AM. Sleep is optional; track IDs are not.",
           songQuery: "John Summit SHADOWS",
+          startSec: 11,
           moodLabel: "Peak-Hour Club Bass",
           peakHour: "12:00 PM",
           peakHourPlays: 777,
@@ -586,6 +610,7 @@
           headline: "24-Hour Listening Clock",
           subtitle: "Samm owns 14 hours, Olivia owns 7, and ANOTR takes the 2:00 AM house shift. Tap any hour bar below to inspect.",
           songQuery: "ANOTR Paradise",
+          startSec: 10,
           moodLabel: "2 AM Deep House",
           hours: [
             { h: 0, short: "12a", label: "12:00 AM", tag: "Midnight Cooldown", total: 532, artist: "Samm Henshaw", artistPlays: 44, runnerUp: "Olivia Dean (25)", topTrack: "Olivia Dean — So Easy (To Fall In Love) (5)" },
@@ -620,6 +645,7 @@
           headline: "706 Fresh Names",
           subtitle: "48.7% of the 1,451 artists you played in 2026 were brand-new to your Last.fm history—led by Olivia Dean turning a 'new discovery' badge into 706 plays.",
           songQuery: "Collect 200 Dream",
+          startSec: 8,
           moodLabel: "Hypnotic Afterhours",
           newCount: 706,
           newPct: "48.7%",
@@ -637,6 +663,7 @@
           headline: "MOMATFEST 2026",
           subtitle: "Your top 2026 artists billed across three nights—from Friday soul to Saturday peak-hour house and Sunday sunrise grooves.",
           songQuery: "it's murph Fade Into Nothing",
+          startSec: 9,
           moodLabel: "Festival Euphoria",
           festival: {
             title: "MOMATFEST '26",
@@ -666,6 +693,7 @@
           headline: "Taste Compatibility Poll",
           subtitle: "Send this link to your group chat and see if your friends actually survive your 2026 rotation.",
           songQuery: "The Bausa Lose Myself",
+          startSec: 8,
           moodLabel: "Late-Night Melodic",
           questions: [
             {
@@ -700,6 +728,7 @@
           headline: "2026 Listener Archetype",
           subtitle: "From January’s Samm Henshaw warm-up to June’s ANOTR peak and October’s 1,361-play John Summit/GRiZ surge.",
           songQuery: "Samm Henshaw wait forever",
+          startSec: 7,
           moodLabel: "Sunset Outro",
           months: [
             { m: "Jan", plays: 927, artist: "Samm Henshaw", track: "Get Back", trackPlays: 24 },
@@ -726,7 +755,7 @@
     let currentSlide = 0;
     let totalSlides = appData.slides.length;
     let slideElapsedMs = 0;
-    const slideDurationMs = 9500;
+    let slideDurationMs = 16000; // 16 seconds per slide so friends can read, scroll & listen
     let isPaused = false;
     let isHolding = false;
     let activeTabSlide3 = "tracks";
@@ -1019,30 +1048,57 @@
       if (!soundEnabled || token !== audioRequestToken || currentSlide !== slideIndex) return;
 
       if (useRealSongPreviews && (customLocalAudio[slideIndex] || (slide && slide.songQuery))) {
-        const displayTarget = customLocalAudio[slideIndex]?.label || slide.songQuery;
-        nowPlayingLabel = `Finding: ${displayTarget}…`;
-        if (badgeEl) badgeEl.textContent = "♫ Load…";
-        updateNowPlayingBadgeDom();
+        const cachedPreview = customLocalAudio[slideIndex] || (slide?.songQuery ? previewCache[slide.songQuery] : null);
+        const displayTarget = cachedPreview?.label || customLocalAudio[slideIndex]?.label || slide.songQuery;
 
-        const preview = await resolveSlideAudio(slideIndex, slide.songQuery);
+        if (!cachedPreview) {
+          nowPlayingLabel = `Finding: ${displayTarget}…`;
+          if (badgeEl) badgeEl.textContent = "♫ Load…";
+          updateNowPlayingBadgeDom();
+        }
+
+        const preview = cachedPreview || await resolveSlideAudio(slideIndex, slide.songQuery);
         if (!soundEnabled || token !== audioRequestToken || currentSlide !== slideIndex) return;
 
         if (preview && preview.url) {
           const audio = getOrCreateSharedAudio();
           try {
+            const desiredStart = Math.max(0, Number(slide?.startSec ?? 8) || 0);
             if (audio.src !== preview.url || forceReplay) {
               audio.pause();
               audio.src = preview.url;
               audio.load();
+              await new Promise((resolve) => {
+                if (audio.readyState >= 1) return resolve();
+                const onMeta = () => { cleanup(); resolve(); };
+                const onErr = () => { cleanup(); resolve(); };
+                const t = setTimeout(() => { cleanup(); resolve(); }, 1800);
+                function cleanup() {
+                  clearTimeout(t);
+                  audio.removeEventListener("loadedmetadata", onMeta);
+                  audio.removeEventListener("error", onErr);
+                }
+                audio.addEventListener("loadedmetadata", onMeta, { once: true });
+                audio.addEventListener("error", onErr, { once: true });
+              });
             }
-            audio.currentTime = 0;
+            const maxSeek = (Number.isFinite(audio.duration) && audio.duration > 4)
+              ? Math.max(0, audio.duration - 3)
+              : 24;
+            const safeSeek = Math.min(desiredStart, maxSeek);
+            try { audio.currentTime = safeSeek; } catch (e) {}
             audio.volume = 0.65;
             await audio.play();
+            // Re-apply seek right after play starts in case mobile Safari resets currentTime on play()
+            if (Math.abs(audio.currentTime - safeSeek) > 1.5 && audio.seekable && audio.seekable.length > 0) {
+              try { audio.currentTime = safeSeek; } catch (e) {}
+            }
             if (!soundEnabled || token !== audioRequestToken || currentSlide !== slideIndex) return;
 
-            nowPlayingLabel = preview.label;
+            nowPlayingLabel = `${preview.label} (@${safeSeek}s)`;
             if (badgeEl) badgeEl.textContent = "♫ Playing";
             updateNowPlayingBadgeDom();
+            prebufferNextSlideAudio(slideIndex);
             return;
           } catch (err) {
             nowPlayingLabel = `Tap ↻ Sync to play: ${preview.label}`;
@@ -1060,6 +1116,36 @@
 
       if (useSynthFallback) {
         await startOptionalSynthFallback(slideIndex, token);
+      }
+    }
+
+    let nextPrebufferAudio = null;
+
+    function prefetchAllSlidePreviews() {
+      if (!useRealSongPreviews || !appData || !Array.isArray(appData.slides)) return;
+      appData.slides.forEach((sl, idx) => {
+        if (sl && sl.songQuery && !previewCache[sl.songQuery] && !customLocalAudio[idx]) {
+          resolveSlideAudio(idx, sl.songQuery).catch(() => {});
+        }
+      });
+    }
+
+    async function prebufferNextSlideAudio(currentIdx) {
+      if (!useRealSongPreviews || !appData || !Array.isArray(appData.slides)) return;
+      const nextIdx = (currentIdx + 1) % appData.slides.length;
+      const nextSlideObj = appData.slides[nextIdx];
+      if (!nextSlideObj) return;
+      const resolved = await resolveSlideAudio(nextIdx, nextSlideObj.songQuery);
+      if (resolved && resolved.url) {
+        if (!nextPrebufferAudio) {
+          nextPrebufferAudio = new Audio();
+          nextPrebufferAudio.preload = "auto";
+          nextPrebufferAudio.setAttribute("playsinline", "");
+        }
+        if (nextPrebufferAudio.src !== resolved.url) {
+          nextPrebufferAudio.src = resolved.url;
+          nextPrebufferAudio.load();
+        }
       }
     }
 
@@ -1129,7 +1215,7 @@
         if (i < currentSlide) {
           fill.style.width = "100%";
         } else if (i === currentSlide) {
-          const pct = Math.min(100, (slideElapsedMs / slideDurationMs) * 100);
+          const pct = slideDurationMs > 0 ? Math.min(100, (slideElapsedMs / slideDurationMs) * 100) : 100;
           fill.style.width = `${pct}%`;
         } else {
           fill.style.width = "0%";
@@ -1236,7 +1322,7 @@
           <div class="flex items-center gap-2 min-w-0">
             <span class="w-2 h-2 rounded-full shrink-0 ${soundEnabled ? 'bg-emerald-400 animate-ping' : 'bg-white/35'}"></span>
             <span id="now-playing-track" class="text-[11px] font-semibold text-white/90 truncate">
-              ${soundEnabled ? (nowPlayingLabel || `Loading ${customLocalAudio[currentSlide]?.label || slide.songQuery}…`) : `Tap Audio: ${customLocalAudio[currentSlide]?.label || slide.songQuery}`}
+              ${soundEnabled ? (nowPlayingLabel || `Loading ${customLocalAudio[currentSlide]?.label || slide.songQuery}…`) : `Tap Audio (@${slide.startSec ?? 8}s): ${customLocalAudio[currentSlide]?.label || slide.songQuery}`}
             </span>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
@@ -2142,12 +2228,16 @@
       syncPauseIcons();
       const slide = appData.slides[currentSlide];
       editUsername.value = appData.username;
+      const speedSel = document.getElementById("edit-slide-speed");
+      if (speedSel) speedSel.value = String(isPaused && slideDurationMs === 0 ? 0 : slideDurationMs);
       editSlideTitleLabel.textContent = `Slide ${currentSlide + 1} Headline`;
       editSongLabel.textContent = `Slide ${currentSlide + 1} Track Query (2026 Rotation)`;
       editHeadline.value = slide.headline;
       editSubtitle.value = slide.subtitle;
       editPrediction.value = appData.prediction2027;
       editSongQuery.value = slide.songQuery || "";
+      const startInput = document.getElementById("edit-song-start");
+      if (startInput) startInput.value = String(slide.startSec ?? 8);
       const localStat = document.getElementById("edit-local-audio-status");
       const clearLocalBtn = document.getElementById("btn-clear-local-audio");
       if (customLocalAudio[currentSlide]) {
@@ -2194,9 +2284,20 @@
 
     document.getElementById("save-edits").addEventListener("click", () => {
       appData.username = editUsername.value.trim() || "Momat12";
+      const chosenSpeed = parseInt(document.getElementById("edit-slide-speed").value, 10);
+      if (chosenSpeed === 0) {
+        slideDurationMs = 0;
+        isPaused = true;
+        syncPauseIcons();
+      } else {
+        slideDurationMs = chosenSpeed || 16000;
+        slideElapsedMs = 0;
+      }
       appData.slides[currentSlide].headline = editHeadline.value.trim() || appData.slides[currentSlide].headline;
       appData.slides[currentSlide].subtitle = editSubtitle.value.trim() || appData.slides[currentSlide].subtitle;
       appData.slides[currentSlide].songQuery = editSongQuery.value.trim() || appData.slides[currentSlide].songQuery;
+      const startVal = parseInt(document.getElementById("edit-song-start")?.value ?? "8", 10);
+      appData.slides[currentSlide].startSec = Number.isFinite(startVal) ? Math.max(0, Math.min(27, startVal)) : 8;
       appData.prediction2027 = editPrediction.value.trim() || appData.prediction2027;
       useRealSongPreviews = document.getElementById("toggle-real-previews").checked;
       customizeDrawer.classList.add("hidden");
@@ -2439,14 +2540,14 @@
 
       // Stop auto-advancing on the final receipt slide so friends can read & share it
       const onFinalReceipt = currentSlide === totalSlides - 1;
-      if (!isPaused && !isHolding && !onFinalReceipt && document.getElementById("customize-drawer").classList.contains("hidden")) {
+      if (!isPaused && !isHolding && slideDurationMs > 0 && !onFinalReceipt && document.getElementById("customize-drawer").classList.contains("hidden")) {
         slideElapsedMs += dt;
         if (slideElapsedMs >= slideDurationMs) {
           nextSlide();
         } else {
           updateProgressUI();
         }
-      } else if (onFinalReceipt) {
+      } else if (onFinalReceipt || slideDurationMs === 0) {
         slideElapsedMs = slideDurationMs;
         updateProgressUI();
       }
@@ -2454,10 +2555,17 @@
       requestAnimationFrame(storyLoop);
     }
 
+    // Reset timer while scrolling a slide so friends never get cut off mid-read
+    slideStage.addEventListener("scroll", () => {
+      slideElapsedMs = 0;
+      updateProgressUI();
+    }, { passive: true });
+
     // Boot Application
     window.addEventListener("load", () => {
       initChrome();
       renderSlide();
+      prefetchAllSlidePreviews();
       lastTickTime = performance.now();
       requestAnimationFrame(storyLoop);
     });
