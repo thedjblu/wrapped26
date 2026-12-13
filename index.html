@@ -4,6 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>2026 Last.fm Wrapped: The Roast Edition — Momat12</title>
+
+  <!-- Link Preview Card (iMessage, WhatsApp, Instagram DMs, Discord) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://thedjblu.github.io/wrapped26/" />
+  <meta property="og:title" content="2026 Last.fm Wrapped: The Roast Edition — Momat12" />
+  <meta property="og:description" content="11,214 scrobbles, 706 new artists, and zero chill. Tap through my 2026 music roast." />
+  <meta property="og:image" content="https://thedjblu.github.io/wrapped26/DSC03109.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://thedjblu.github.io/wrapped26/DSC03109.jpg" />
+  <link rel="icon" type="image/jpeg" href="DSC03109.jpg" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -88,6 +99,16 @@
       background: radial-gradient(circle at 18% 20%, #f43f5e 0%, transparent 46%),
                   radial-gradient(circle at 82% 80%, #10b981 0%, transparent 50%),
                   linear-gradient(145deg, #16081a 0%, #061419 100%);
+    }
+    .bg-slide-8 {
+      background: radial-gradient(circle at 20% 25%, #f59e0b 0%, transparent 45%),
+                  radial-gradient(circle at 80% 75%, #ec4899 0%, transparent 50%),
+                  linear-gradient(145deg, #1c0c04 0%, #190616 100%);
+    }
+    .bg-slide-9 {
+      background: radial-gradient(circle at 50% 15%, #8b5cf6 0%, transparent 48%),
+                  radial-gradient(circle at 50% 85%, #06b6d4 0%, transparent 50%),
+                  linear-gradient(145deg, #0b071c 0%, #05161f 100%);
     }
 
     /* Kinetic Typography & Card Entrance */
@@ -187,8 +208,8 @@
 
     <!-- Top Story HUD: Progress Bars + Header Controls -->
     <div id="story-hud" class="relative z-30 pt-3 px-3.5 pb-2 bg-gradient-to-b from-black/60 via-black/25 to-transparent">
-      <!-- 8 Segmented Progress Bars -->
-      <div id="progress-container" class="grid grid-cols-8 gap-1.5 mb-3">
+      <!-- 10 Segmented Progress Bars -->
+      <div id="progress-container" class="grid grid-cols-10 gap-1 mb-3">
         <!-- Populated by JS -->
       </div>
 
@@ -205,7 +226,7 @@
               <span id="hud-username" class="text-xs font-bold tracking-wide text-white truncate">Momat12</span>
               <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-white/15 text-white/90 font-semibold">2026 WRAPPED</span>
             </div>
-            <p id="hud-slide-label" class="text-[11px] text-white/65 truncate">1 / 7 · The Big Picture</p>
+            <p id="hud-slide-label" class="text-[11px] text-white/65 truncate">1 / 10 · The Big Picture</p>
           </div>
         </div>
 
@@ -215,10 +236,10 @@
             <svg id="icon-pause" class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
             <svg id="icon-play" class="w-4 h-4 text-white hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
           </button>
-
-          <button id="btn-sound" title="Toggle Ambient Synth & Click SFX" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 flex items-center justify-center transition" aria-label="Toggle sound">
+          <button id="btn-sound" title="Toggle Slide-Adaptive Music & Real Previews" class="px-2.5 h-8 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 flex items-center gap-1 justify-center transition text-[11px] font-semibold" aria-label="Toggle sound">
             <svg id="icon-sound-off" class="w-4 h-4 text-white/75" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/></svg>
-            <svg id="icon-sound-on" class="w-4 h-4 text-emerald-300 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/></svg>
+            <svg id="icon-sound-on" class="w-4 h-4 text-emerald-300 hidden animate-pulse" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/></svg>
+            <span id="sound-badge-text" class="text-[10px] text-white/75">Audio</span>
           </button>
 
           <button id="btn-customize" title="Customize Headlines & Roast Copy" class="px-2.5 h-8 rounded-full bg-white/15 hover:bg-white/25 active:scale-95 text-[11px] font-semibold tracking-wide flex items-center gap-1 transition">
@@ -229,12 +250,12 @@
       </div>
     </div>
 
-    <!-- Tap Zones (Left 32% = Previous, Right 68% = Next; Hold anywhere = Pause) -->
-    <div id="tap-prev" class="absolute inset-y-16 left-0 w-[30%] z-20 cursor-pointer" title="Previous Slide (Left Arrow)"></div>
-    <div id="tap-next" class="absolute inset-y-16 right-0 w-[70%] z-20 cursor-pointer" title="Next Slide (Right Arrow)"></div>
+    <!-- Tap Zones (Left 30% = Previous, Right 70% = Next; Hold anywhere = Pause) -->
+    <div id="tap-prev" class="absolute inset-y-16 left-0 w-[30%] z-10 cursor-pointer" title="Previous Slide (Left Arrow)"></div>
+    <div id="tap-next" class="absolute inset-y-16 right-0 w-[70%] z-10 cursor-pointer" title="Next Slide (Right Arrow)"></div>
 
-    <!-- Dynamic Slide Content Area -->
-    <main id="slide-stage" class="relative z-10 flex-1 overflow-y-auto story-scroll px-5 pt-1 pb-4 flex flex-col justify-between">
+    <!-- Dynamic Slide Content Area (above tap zones, with pointer-events-auto on interactive controls) -->
+    <main id="slide-stage" class="relative z-20 pointer-events-none flex-1 overflow-y-auto story-scroll px-5 pt-1 pb-4 flex flex-col justify-between">
       <!-- Slide HTML injected dynamically -->
     </main>
 
@@ -263,44 +284,45 @@
 
     <!-- Edit / Customize Drawer Modal -->
     <div id="customize-drawer" class="hidden absolute inset-0 z-40 bg-black/85 backdrop-blur-md flex flex-col justify-end">
-      <div class="bg-[#13131d] border-t border-white/15 rounded-t-3xl p-5 max-h-[84%] flex flex-col">
-        <div class="flex items-center justify-between mb-3">
-          <div>
-            <h3 class="font-display text-lg font-extrabold text-white">Customize Your Wrapped</h3>
-            <p class="text-xs text-white/60">Tweak the display handle, current slide headline, or roast copy before sharing.</p>
-          </div>
-          <button id="close-drawer" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
-            ✕
-          </button>
+      <div class="bg-[#13131d] border-t border-white/15 rounded-t-3xl p-5 max-h-[88%] overflow-y-auto story-scroll flex flex-col space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display text-lg font-extrabold text-white">Customize Story</h3>
+          <button type="button" id="close-drawer" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white text-xs font-bold">✕</button>
         </div>
 
-        <div class="space-y-3 overflow-y-auto story-scroll pr-1 flex-1">
-          <div>
-            <label class="block text-[11px] font-semibold uppercase tracking-wider text-white/60 mb-1">Last.fm Username / Title</label>
-            <input id="edit-username" type="text" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/15 text-sm text-white focus:outline-none focus:border-pink-400" />
-          </div>
-
-          <div>
-            <label id="edit-slide-title-label" class="block text-[11px] font-semibold uppercase tracking-wider text-white/60 mb-1">Current Slide Headline</label>
-            <input id="edit-headline" type="text" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/15 text-sm text-white focus:outline-none focus:border-pink-400" />
-          </div>
-
-          <div>
-            <label class="block text-[11px] font-semibold uppercase tracking-wider text-white/60 mb-1">Current Slide Roast Subtitle</label>
-            <textarea id="edit-subtitle" rows="3" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/15 text-sm text-white focus:outline-none focus:border-pink-400"></textarea>
-          </div>
-
-          <div>
-            <label class="block text-[11px] font-semibold uppercase tracking-wider text-white/60 mb-1">2027 Prediction (Slide 8)</label>
-            <textarea id="edit-prediction" rows="2" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/15 text-sm text-white focus:outline-none focus:border-pink-400"></textarea>
-          </div>
+        <div>
+          <label class="block text-[11px] font-semibold uppercase tracking-wider text-white/60 mb-1">Display Handle</label>
+          <input id="edit-username" type="text" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/15 text-sm text-white focus:outline-none focus:border-pink-400" />
         </div>
 
-        <div class="grid grid-cols-2 gap-2.5 pt-4 mt-2 border-t border-white/10">
-          <button id="reset-edits" class="py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white/85 transition">
+        <div>
+          <label id="edit-slide-title-label" class="block text-[11px] font-semibold uppercase tracking-wider text-white/60 mb-1">Current Slide Headline</label>
+          <input id="edit-headline" type="text" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/15 text-sm text-white focus:outline-none focus:border-pink-400" />
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-semibold uppercase tracking-wider text-white/60 mb-1">Current Slide Commentary</label>
+          <textarea id="edit-subtitle" rows="2" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/15 text-sm text-white focus:outline-none focus:border-pink-400"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-semibold uppercase tracking-wider text-white/60 mb-1">2027 Prediction (Final Slide)</label>
+          <textarea id="edit-prediction" rows="2" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/15 text-sm text-white focus:outline-none focus:border-pink-400"></textarea>
+        </div>
+
+        <div class="p-3 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-bold text-white">Real 30s Song Previews</div>
+            <div class="text-[10px] text-white/60">Auto-plays matching track snippet per slide when Audio is ON</div>
+          </div>
+          <input id="toggle-real-previews" type="checkbox" checked class="w-4 h-4 accent-pink-500 cursor-pointer" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-3 border-t border-white/10">
+          <button type="button" id="reset-edits" class="py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white/85 transition">
             Reset Defaults
           </button>
-          <button id="save-edits" class="py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-violet-600 hover:opacity-95 text-xs font-bold text-white shadow-lg transition">
+          <button type="button" id="save-edits" class="py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-violet-600 hover:opacity-95 text-xs font-bold text-white shadow-lg transition">
             Apply Changes
           </button>
         </div>
@@ -311,6 +333,45 @@
     <button id="exit-screenshot-btn" class="hidden absolute top-4 right-4 z-50 px-3.5 py-1.5 rounded-full bg-black/80 border border-white/25 text-xs font-bold text-white shadow-xl backdrop-blur-md">
       ✕ Exit Clean View
     </button>
+
+    <!-- Build Your Own CSV Modal -->
+    <div id="csv-modal" class="hidden absolute inset-0 z-50 bg-black/90 backdrop-blur-md flex flex-col justify-center p-5">
+      <div class="bg-[#141422] border border-white/15 rounded-3xl p-5 space-y-3.5 shadow-2xl">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-cyan-300">100% In-Browser · Zero Upload</span>
+            <h3 class="font-display text-xl font-extrabold text-white">Build Your Own Wrapped</h3>
+          </div>
+          <button id="close-csv-modal" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">✕</button>
+        </div>
+        <p class="text-xs text-white/75 leading-relaxed">
+          Export your Last.fm CSV from <span class="text-cyan-300 font-mono-code">benjaminbenben.com/lastfm-to-csv/</span> and drop it below. Your browser will instantly crunch all 10 slides for your account.
+        </p>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-white/60 mb-1">Your Handle</label>
+            <input id="byo-username" type="text" placeholder="e.g. AlexBeats" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/15 text-xs text-white focus:outline-none focus:border-cyan-400" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-white/60 mb-1">Year Filter</label>
+            <select id="byo-year" class="w-full px-3 py-2 rounded-xl bg-[#1e1e30] border border-white/15 text-xs text-white focus:outline-none focus:border-cyan-400">
+              <option value="2026">2026 Only</option>
+              <option value="2025">2025 Only</option>
+              <option value="ALL">All-Time History</option>
+            </select>
+          </div>
+        </div>
+        <label for="byo-file-input" class="block cursor-pointer p-5 rounded-2xl border-2 border-dashed border-cyan-400/40 bg-cyan-500/10 hover:bg-cyan-500/15 text-center transition">
+          <div class="font-display text-sm font-extrabold text-white mb-1">Tap to Choose Last.fm .CSV</div>
+          <div id="byo-status" class="text-[11px] text-white/65">Supports standard uts, utc_time, artist, album, track columns</div>
+          <input id="byo-file-input" type="file" accept=".csv,text/csv" class="hidden" />
+        </label>
+        <div class="flex justify-between items-center pt-1">
+          <button id="byo-restore-momat" class="text-[11px] font-semibold text-white/60 hover:text-white underline">Restore Momat12 Data</button>
+          <button id="close-csv-modal-2" class="px-4 py-2 rounded-xl bg-white/15 text-xs font-bold text-white">Cancel</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -328,6 +389,7 @@
           tag: "THE BIG PICTURE",
           headline: "11,214 Plays of Pure Commitment",
           subtitle: "323 active days out of 345 through Dec 11. You didn’t just listen to music in 2026—you treated your scrobbler like a full-time shift.",
+          songQuery: "Samm Henshaw Don't Give It Up",
           stats: {
             totalScrobbles: 11214,
             activeDays: 323,
@@ -348,6 +410,7 @@
           tag: "TOP 10 ARTISTS",
           headline: "Soulful Loyalty Meets Peak-Hour House",
           subtitle: "Samm Henshaw and Olivia Dean ruled the throne, while John Summit, ANOTR, and it’s murph kept the pulse moving.",
+          songQuery: "Olivia Dean So Easy To Fall In Love",
           artists: [
             { rank: 1, name: "Samm Henshaw", plays: 870, note: "Undisputed #1" },
             { rank: 2, name: "Olivia Dean", plays: 706, note: "2026 New Discovery" },
@@ -366,6 +429,7 @@
           tag: "HEAVY ROTATION",
           headline: "Zero Skips Allowed",
           subtitle: "When you lock onto a Samm Henshaw record or a groove you love, 'skip' isn't in your vocabulary.",
+          songQuery: "Samm Henshaw Sun and Moon",
           tracks: [
             { rank: 1, artist: "Samm Henshaw", title: "Don't Give It Up", plays: 42 },
             { rank: 2, artist: "Samm Henshaw", title: "Sun and Moon", plays: 37 },
@@ -445,6 +509,7 @@
           tag: "SINGLE-DAY BINGES",
           headline: "Zero Chill Detected",
           subtitle: "Normal people play an artist twice a day. You wake up, pick a target, and run a 70-play marathon.",
+          songQuery: "Samm Henshaw Get Back",
           binges: [
             {
               date: "Jan 29, 2026",
@@ -474,6 +539,7 @@
           tag: "LISTENING CLOCK",
           headline: "Noon Boss, Late-Night Lurker",
           subtitle: "Your biggest hour is 12:00 PM sharp, yet 1,391 scrobbles still happened between midnight and 5:00 AM. Sleep is optional; track IDs are not.",
+          songQuery: "John Summit Where You Are",
           peakHour: "12:00 PM",
           peakHourPlays: 777,
           dayparts: [
@@ -488,6 +554,7 @@
           tag: "YOUR 24-HOUR SOUNDTRACK",
           headline: "24-Hour Listening Clock",
           subtitle: "Samm owns 14 hours, Olivia owns 7, and ANOTR takes the 2:00 AM house shift. Tap any hour bar below to inspect.",
+          songQuery: "ANOTR Relax My Eyes",
           hours: [
             { h: 0, short: "12a", label: "12:00 AM", tag: "Midnight Cooldown", total: 532, artist: "Samm Henshaw", artistPlays: 44, runnerUp: "Olivia Dean (25)", topTrack: "Olivia Dean — So Easy (To Fall In Love) (5)" },
             { h: 1, short: "1a", label: "1:00 AM", tag: "After-Hours Soul", total: 400, artist: "Samm Henshaw", artistPlays: 43, runnerUp: "Olivia Dean (16)", topTrack: "Samm Henshaw — hair down (5)" },
@@ -520,6 +587,7 @@
           tag: "NEW DISCOVERIES",
           headline: "706 Fresh Names",
           subtitle: "48.7% of the 1,451 artists you played in 2026 were brand-new to your Last.fm history—led by Olivia Dean turning a 'new discovery' badge into 706 plays.",
+          songQuery: "it's murph Food for the Soul",
           newCount: 706,
           newPct: "48.7%",
           discoveries: [
@@ -532,9 +600,71 @@
         },
         {
           id: 7,
+          tag: "3-DAY FESTIVAL LINEUP",
+          headline: "MOMATFEST 2026",
+          subtitle: "Your top 2026 artists billed across three nights—from Friday soul to Saturday peak-hour house and Sunday sunrise grooves.",
+          songQuery: "Calvin Harris Satisfy",
+          festival: {
+            title: "MOMATFEST '26",
+            location: "MIDWOOD · BROOKLYN, NY",
+            days: [
+              {
+                day: "DAY 1 · FRI // SOUL & GROOVE",
+                headliner: "SAMM HENSHAW",
+                subs: ["CHARLIE JEER", "ALMOST MONDAY", "COUCH", "WILL LINLEY"]
+              },
+              {
+                day: "DAY 2 · SAT // PEAK-HOUR HOUSE",
+                headliner: "JOHN SUMMIT",
+                subs: ["ANOTR", "IT'S MURPH", "CALVIN HARRIS", "CAMELPHAT"]
+              },
+              {
+                day: "DAY 3 · SUN // NEW WAVE & AFTERHOURS",
+                headliner: "OLIVIA DEAN",
+                subs: ["COLLECT 200", "LOOPGARDEN", "THE BAUSA", "AJNA"]
+              }
+            ]
+          }
+        },
+        {
+          id: 8,
+          tag: "FRIEND VIBE CHECK",
+          headline: "Taste Compatibility Poll",
+          subtitle: "Send this link to your group chat and see if your friends actually survive your 2026 rotation.",
+          songQuery: "Almost Monday live forever",
+          questions: [
+            {
+              q: "1. Can you survive 73 Samm Henshaw plays in one day?",
+              options: [
+                { label: "Easy — run it back", pts: 35 },
+                { label: "Maybe 10 tracks max", pts: 20 },
+                { label: "Calling a wellness check", pts: 5 }
+              ]
+            },
+            {
+              q: "2. It's 2:00 AM on a Tuesday. What's playing?",
+              options: [
+                { label: "ANOTR / John Summit house", pts: 35 },
+                { label: "Olivia Dean slow burn", pts: 25 },
+                { label: "I'm asleep like a normal person", pts: 5 }
+              ]
+            },
+            {
+              q: "3. You find a track you love. How many times do you replay it?",
+              options: [
+                { label: "35+ times until the wheels fall off", pts: 30 },
+                { label: "5–10 times this week", pts: 18 },
+                { label: "Once, then shuffle", pts: 5 }
+              ]
+            }
+          ]
+        },
+        {
+          id: 9,
           tag: "MONTH-BY-MONTH & RECEIPT",
           headline: "2026 Listener Archetype",
           subtitle: "From January’s Samm Henshaw warm-up to June’s ANOTR peak and October’s 1,361-play John Summit/GRiZ surge.",
+          songQuery: "Samm Henshaw Float",
           months: [
             { m: "Jan", plays: 927, artist: "Samm Henshaw", track: "Get Back", trackPlays: 21 },
             { m: "Feb", plays: 939, artist: "J. Worra", track: "some ppl fall (David Penn Remix)", trackPlays: 13 },
@@ -558,7 +688,7 @@
 
     // Story Playback State
     let currentSlide = 0;
-    const totalSlides = appData.slides.length;
+    let totalSlides = appData.slides.length;
     let isPaused = false;
     let isHolding = false;
     let slideDurationMs = 9500;
@@ -568,51 +698,136 @@
     let selectedAlbumIdx = null;
     let selectedHourIdx = 12; // Default highlight 12:00 PM (Twin Peak Hour: 777 plays)
     let selectedMonthIdx = 9; // Default highlight October (peak month: 1,361)
+    let pollAnswers = [null, null, null];
     let screenshotCleanMode = false;
 
-    // Tone.js Sound Engine (Zero external URLs)
+    // =========================================================================
+    // SLIDE-ADAPTIVE MUSIC ENGINE (Distinct Synth Grooves + 30s Song Previews)
+    // =========================================================================
     let soundEnabled = false;
+    let useRealSongPreviews = true;
     let synth = null;
-    let chordLoop = null;
+    let bassSynth = null;
+    let slideSeq = null;
+    let currentAudioEl = null;
+    let previewCache = {};
+    let nowPlayingLabel = "";
 
-    const SLIDE_CHORDS = [
-      ["C4", "E4", "G4", "B4"],
-      ["D4", "F4", "A4", "C5"],
-      ["F4", "A4", "C5", "E5"],
-      ["E4", "G4", "B4", "D5"],
-      ["A3", "C4", "E4", "G4"],
-      ["B3", "D#4", "F#4", "A4"],
-      ["G3", "B3", "D4", "F#4"],
-      ["C4", "G4", "B4", "E5"]
+    // 10 distinct musical patterns tailored to each slide's mood
+    const SLIDE_GROOVES = [
+      { bpm: 108, notes: ["C4", "E4", "G4", "B4", "D5", "B4", "G4", "E4"], bass: "C2" },   // 0: Upbeat Intro
+      { bpm: 112, notes: ["D4", "F4", "A4", "C5", "E5", "C5", "A4", "F4"], bass: "D2" },   // 1: Top Artists Soul
+      { bpm: 104, notes: ["F4", "A4", "C5", "E5", "G5", "E5", "C5", "A4"], bass: "F2" },   // 2: Heavy Rotation
+      { bpm: 126, notes: ["E4", "G4", "B4", "E5", "D5", "B4", "G4", "B4"], bass: "E2" },   // 3: Fast Binge Pulse
+      { bpm: 118, notes: ["A3", "C4", "E4", "G4", "B4", "G4", "E4", "C4"], bass: "A1" },   // 4: Daypart Clock
+      { bpm: 124, notes: ["B3", "D#4", "F#4", "A4", "B4", "A4", "F#4", "D#4"], bass: "B1" }, // 5: 24-Hr House Shift
+      { bpm: 114, notes: ["G3", "B3", "D4", "F#4", "A4", "F#4", "D4", "B3"], bass: "G1" }, // 6: Fresh Discoveries
+      { bpm: 128, notes: ["C4", "G4", "A#4", "D5", "F5", "D5", "A#4", "G4"], bass: "C2" }, // 7: Festival Mainstage
+      { bpm: 110, notes: ["F3", "A3", "C4", "E4", "G4", "E4", "C4", "A3"], bass: "F1" },   // 8: Poll Lounge
+      { bpm: 100, notes: ["C4", "E4", "G4", "B4", "C5", "B4", "G4", "E4"], bass: "C2" }    // 9: Receipt Outro
     ];
 
     async function initAudio() {
-      if (synth) return;
-      await Tone.start();
-      synth = new Tone.PolySynth(Tone.Synth, {
-        oscillator: { type: "triangle" },
-        envelope: { attack: 0.03, decay: 0.25, sustain: 0.15, release: 0.8 },
-        volume: -14
-      }).toDestination();
+      if (!synth) {
+        await Tone.start();
+        synth = new Tone.PolySynth(Tone.Synth, {
+          oscillator: { type: "triangle" },
+          envelope: { attack: 0.02, decay: 0.22, sustain: 0.12, release: 0.6 },
+          volume: -16
+        }).toDestination();
+        bassSynth = new Tone.MonoSynth({
+          oscillator: { type: "sine" },
+          envelope: { attack: 0.01, decay: 0.3, sustain: 0.2, release: 0.4 },
+          volume: -18
+        }).toDestination();
+      }
     }
 
-    function playSlideChime(slideIndex) {
-      if (!soundEnabled || !synth) return;
-      try {
-        const chord = SLIDE_CHORDS[slideIndex % SLIDE_CHORDS.length];
-        const now = Tone.now();
-        synth.triggerAttackRelease(chord[0], "16n", now);
-        synth.triggerAttackRelease(chord[1], "16n", now + 0.05);
-        synth.triggerAttackRelease(chord[2], "8n", now + 0.10);
-      } catch (e) {
-        // Ignore audio scheduling overlaps
+    function stopAllSlideAudio() {
+      if (slideSeq) {
+        slideSeq.stop();
+        slideSeq.dispose();
+        slideSeq = null;
       }
+      if (Tone.Transport.state === "started") {
+        Tone.Transport.stop();
+      }
+      if (currentAudioEl) {
+        currentAudioEl.pause();
+        currentAudioEl.src = "";
+        currentAudioEl = null;
+      }
+    }
+
+    async function fetchTrackPreviewUrl(query) {
+      if (previewCache[query] !== undefined) return previewCache[query];
+      try {
+        const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(query)}&media=music&entity=song&limit=1`);
+        const data = await res.json();
+        if (data.results && data.results.length > 0 && data.results[0].previewUrl) {
+          previewCache[query] = {
+            url: data.results[0].previewUrl,
+            label: `${data.results[0].artistName} — ${data.results[0].trackName}`
+          };
+          return previewCache[query];
+        }
+      } catch (e) {}
+      previewCache[query] = null;
+      return null;
+    }
+
+    async function startSlideSoundtrack(slideIndex) {
+      stopAllSlideAudio();
+      const badgeEl = document.getElementById("sound-badge-text");
+      if (!soundEnabled) {
+        if (badgeEl) badgeEl.textContent = "Audio";
+        return;
+      }
+
+      const slide = appData.slides[slideIndex];
+      // 1. Try playing a real 30-second song preview tailored to this slide
+      if (useRealSongPreviews && slide && slide.songQuery) {
+        if (badgeEl) badgeEl.textContent = "Loading…";
+        const preview = await fetchTrackPreviewUrl(slide.songQuery);
+        if (!soundEnabled || currentSlide !== slideIndex) return;
+        if (preview && preview.url) {
+          const audio = new Audio(preview.url);
+          audio.volume = 0.55;
+          audio.loop = true;
+          try {
+            await audio.play();
+            currentAudioEl = audio;
+            nowPlayingLabel = preview.label;
+            if (badgeEl) badgeEl.textContent = "♫ Live";
+            return;
+          } catch (err) {
+            // Fall back to Tone.js adaptive synth groove if browser blocks audio element
+          }
+        }
+      }
+
+      // 2. Fallback / Synth Mode: Slide-specific Tone.js melodic loop
+      await initAudio();
+      if (!soundEnabled || currentSlide !== slideIndex) return;
+      const groove = SLIDE_GROOVES[slideIndex % SLIDE_GROOVES.length];
+      Tone.Transport.bpm.value = groove.bpm;
+      let stepIdx = 0;
+      slideSeq = new Tone.Loop((time) => {
+        const note = groove.notes[stepIdx % groove.notes.length];
+        synth.triggerAttackRelease(note, "16n", time);
+        if (stepIdx % 4 === 0 && bassSynth) {
+          bassSynth.triggerAttackRelease(groove.bass, "8n", time);
+        }
+        stepIdx++;
+      }, "8n").start(0);
+      Tone.Transport.start();
+      if (badgeEl) badgeEl.textContent = `♫ ${groove.bpm}bpm`;
     }
 
     function playTapTick() {
       if (!soundEnabled || !synth) return;
       try {
-        synth.triggerAttackRelease("G5", "32n", Tone.now(), 0.25);
+        synth.triggerAttackRelease("G5", "32n", Tone.now(), 0.2);
       } catch (e) {}
     }
 
@@ -647,6 +862,8 @@
 
     // Build Progress Bars & Footer Dots
     function initChrome() {
+      totalSlides = appData.slides.length;
+      progressContainer.style.gridTemplateColumns = `repeat(${totalSlides}, minmax(0, 1fr))`;
       progressContainer.innerHTML = "";
       footerDots.innerHTML = "";
       for (let i = 0; i < totalSlides; i++) {
@@ -724,7 +941,7 @@
         `🔥 THE NUMBERS`,
         `• ${s0.stats.totalScrobbles.toLocaleString()} total scrobbles across ${s0.stats.activeDays} active days (${s0.stats.avgPerDay}/day avg)`,
         `• Longest streak: ${s0.stats.streakDays} days (${s0.stats.streakRange})`,
-        `• Peak day: ${s0.stats.peakDay} (${s0.stats.peakDayPlays} plays) | Twin peak hours: 12:00 PM & 7:00 PM (${s4.peakHourPlays} plays each)`,
+        `• Peak day: ${s0.stats.peakDay} (${s0.stats.peakDayPlays} plays) | Peak hour: ${s4.peakHour} (${s4.peakHourPlays} plays)`,
         `• ${s0.stats.uniqueArtists} unique artists (${s6.newCount} brand-new discoveries — ${s6.newPct})`,
         ``,
         `🏆 TOP 5 ARTISTS`,
@@ -901,7 +1118,7 @@
         } else if (selectedAlbumIdx !== null && slide.albums[selectedAlbumIdx]) {
           const al = slide.albums[selectedAlbumIdx];
           listHtml = `
-            <div class="relative z-30 p-3.5 rounded-3xl bg-black/45 border border-amber-300/35 space-y-2.5">
+            <div class="pointer-events-auto p-3.5 rounded-3xl bg-black/45 border border-amber-300/35 space-y-2.5">
               <div class="flex items-center justify-between gap-2">
                 <button type="button" id="btn-back-albums" class="cursor-pointer px-2.5 py-1 rounded-xl bg-white/15 hover:bg-white/25 text-[11px] font-bold text-white flex items-center gap-1 transition">
                   <span>← Back to Top 5 Albums</span>
@@ -925,7 +1142,7 @@
           `;
         } else {
           listHtml = slide.albums.map((al, i) => `
-            <button type="button" data-album-idx="${i}" class="album-row-btn relative z-30 w-full text-left cursor-pointer p-3 rounded-2xl ${i === 0 ? 'bg-amber-400/20 border border-amber-300/35 hover:bg-amber-400/25' : 'bg-white/10 border border-white/12 hover:bg-white/16'} transition">
+            <button type="button" data-album-idx="${i}" class="album-row-btn pointer-events-auto w-full text-left cursor-pointer p-3 rounded-2xl ${i === 0 ? 'bg-amber-400/20 border border-amber-300/35 hover:bg-amber-400/25' : 'bg-white/10 border border-white/12 hover:bg-white/16'} transition">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5 min-w-0">
                   <span class="w-6 h-6 rounded-xl ${i === 0 ? 'bg-amber-300 text-black' : 'bg-white/15 text-white'} font-mono-code text-xs font-bold flex items-center justify-center shrink-0">${al.rank}</span>
@@ -942,8 +1159,8 @@
 
         html = `
           ${headerBlock}
-          <!-- Interactive Pill Switcher (z-30 above tap zones) -->
-          <div class="relative z-30 grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-black/40 border border-white/15 mb-2.5 animate-stagger-1">
+          <!-- Interactive Pill Switcher -->
+          <div class="pointer-events-auto grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-black/40 border border-white/15 mb-2.5 animate-stagger-1">
             <button type="button" data-tab="tracks" class="slide3-tab cursor-pointer py-1.5 rounded-xl text-xs font-bold transition ${isTracks ? 'bg-white text-black shadow' : 'text-white/75 hover:text-white'}">
               Top 10 Tracks
             </button>
@@ -951,7 +1168,7 @@
               Top 5 Albums
             </button>
           </div>
-          <div class="relative z-30 space-y-1.5 animate-stagger-2 my-auto">
+          <div class="pointer-events-auto space-y-1.5 animate-stagger-2 my-auto">
             ${listHtml}
           </div>
         `;
@@ -1098,7 +1315,7 @@
 
         html = `
           ${headerBlock}
-          <div class="relative z-30 space-y-2 my-auto animate-stagger-1">
+          <div class="pointer-events-auto space-y-2 my-auto animate-stagger-1">
             <!-- Color Legend -->
             <div class="flex flex-wrap items-center gap-x-3 gap-y-1 px-2.5 py-1.5 rounded-2xl bg-black/35 border border-white/10 text-[10px] font-semibold">
               <span class="flex items-center gap-1 text-white/90"><span class="w-2 h-2 rounded-full bg-[#10B981]"></span>Samm (14h)</span>
@@ -1119,35 +1336,27 @@
               ${quickJumpPills}
             </div>
 
-            <!-- Live Hour Readout Card -->
-            <div class="p-3 rounded-3xl bg-white/12 backdrop-blur-md border border-white/20 space-y-1.5">
+            <!-- Selected Hour Detail Card -->
+            <div class="p-3.5 rounded-3xl bg-white/12 backdrop-blur-md border border-white/20 space-y-2">
               <div class="flex items-center justify-between gap-2">
-                <div class="min-w-0">
-                  <div class="font-display text-sm sm:text-base font-extrabold text-white truncate">
-                    ${activeH.label} — <span class="text-white/85 font-semibold">${activeH.tag}</span>
-                  </div>
+                <div>
+                  <span class="text-[10px] font-mono-code font-bold uppercase tracking-wider text-white/65">${activeH.label} (ET)</span>
+                  <h2 class="font-display text-xl font-extrabold text-white leading-tight">${activeH.artist}</h2>
                 </div>
-                <span class="font-mono-code text-xs font-bold px-2 py-0.5 rounded-full bg-black/40 text-white shrink-0">
-                  ${activeH.total.toLocaleString()} plays
-                </span>
-              </div>
-
-              <div class="grid grid-cols-2 gap-1.5 pt-0.5 text-xs">
-                <div class="p-2 rounded-2xl bg-black/35 border border-white/10">
-                  <div class="text-[9px] font-bold uppercase tracking-wider text-white/55">#1 Artist</div>
-                  <div class="font-bold text-white truncate mt-0.5">${activeH.artist}</div>
-                  <div class="font-mono-code text-[11px] font-bold ${activeStyle.text}">${activeH.artistPlays} plays</div>
-                </div>
-                <div class="p-2 rounded-2xl bg-black/35 border border-white/10">
-                  <div class="text-[9px] font-bold uppercase tracking-wider text-white/55">Runner-Up</div>
-                  <div class="font-bold text-white/90 truncate mt-0.5">${activeH.runnerUp}</div>
-                  <div class="text-[10px] text-white/55">in ${activeH.short} ET slot</div>
+                <div class="text-right">
+                  <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold border ${activeStyle.badge}">${activeH.tag}</span>
+                  <div class="font-mono-code text-xs font-bold text-white mt-1">${activeH.artistPlays} / ${activeH.total} plays</div>
                 </div>
               </div>
-
-              <div class="px-2.5 py-1.5 rounded-2xl bg-black/40 border border-white/10 flex items-center justify-between gap-2 text-[11px]">
-                <span class="text-white/60 font-bold uppercase text-[9px] shrink-0">#1 Track</span>
-                <span class="font-semibold text-white truncate">${activeH.topTrack}</span>
+              <div class="pt-2 border-t border-white/10 space-y-1 text-[11px]">
+                <div class="flex justify-between gap-2">
+                  <span class="text-white/60">Runner-Up:</span>
+                  <span class="font-semibold text-white/90 truncate">${activeH.runnerUp}</span>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <span class="text-white/60 shrink-0">#1 Track:</span>
+                  <span class="font-semibold text-emerald-200 truncate">${activeH.topTrack}</span>
+                </div>
               </div>
             </div>
           </div>
@@ -1156,85 +1365,155 @@
 
       // SLIDE 7: NEW DISCOVERIES
       else if (currentSlide === 6) {
-        const maxNew = slide.discoveries[0].plays;
-        const discRows = slide.discoveries.map((d, i) => {
-          const pct = Math.max(15, Math.round((d.plays / maxNew) * 100));
-          return `
-            <div class="p-3 rounded-2xl ${i === 0 ? 'bg-emerald-400/20 border border-emerald-300/35' : 'bg-white/10 border border-white/12'}">
-              <div class="flex items-center justify-between text-xs mb-1.5">
-                <div class="flex items-center gap-2 min-w-0">
-                  <span class="w-5 h-5 rounded-lg ${i === 0 ? 'bg-emerald-300 text-black' : 'bg-white/15 text-white'} font-mono-code text-[11px] font-bold flex items-center justify-center shrink-0">${d.rank}</span>
-                  <span class="font-bold text-white truncate">${d.name}</span>
-                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-black/30 text-emerald-200 truncate">${d.share}</span>
-                </div>
-                <span class="font-mono-code font-bold text-emerald-300 shrink-0 ml-2">${d.plays}</span>
-              </div>
-              <div class="w-full h-1.5 rounded-full bg-black/40 overflow-hidden">
-                <div class="h-full rounded-full bg-gradient-to-r from-emerald-300 to-teal-400 bar-grow" style="width: ${pct}%"></div>
+        const discRows = slide.discoveries.map((d, idx) => `
+          <div class="animate-stagger-${Math.min(4, idx + 1)} flex items-center justify-between p-3 rounded-2xl ${idx === 0 ? 'bg-pink-500/25 border border-pink-300/40' : 'bg-white/10 border border-white/12'}">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-6 h-6 rounded-xl ${idx === 0 ? 'bg-pink-400 text-black' : 'bg-white/15 text-white'} font-mono-code text-xs font-bold flex items-center justify-center shrink-0">${d.rank}</span>
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-white truncate">${d.name}</div>
+                <div class="text-[11px] text-cyan-200/85 truncate">${d.share}</div>
               </div>
             </div>
-          `;
-        }).join("");
+            <span class="font-mono-code text-xs font-bold text-white shrink-0 ml-2">${d.plays} plays</span>
+          </div>
+        `).join("");
 
         html = `
           ${headerBlock}
-          <div class="space-y-2.5 my-auto">
-            <div class="grid grid-cols-2 gap-2.5 animate-stagger-1">
-              <div class="p-3.5 rounded-3xl bg-white/12 border border-white/20">
-                <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">New Artists</div>
-                <div class="font-display text-3xl font-extrabold text-white mt-0.5" data-count-to="${slide.newCount}">${slide.newCount}</div>
-                <div class="text-[11px] text-white/70">First heard in 2026</div>
+          <div class="space-y-2 my-auto">
+            <div class="animate-stagger-1 p-3.5 rounded-3xl bg-gradient-to-r from-pink-500/25 to-cyan-500/25 border border-white/20 flex items-center justify-between">
+              <div>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-cyan-300">First-Time Artists in 2026</div>
+                <div class="font-display text-3xl font-extrabold text-white" data-count-to="${slide.newCount}">${slide.newCount}</div>
               </div>
-              <div class="p-3.5 rounded-3xl bg-white/12 border border-white/20">
-                <div class="text-[10px] font-bold uppercase tracking-wider text-teal-300">Discovery Rate</div>
-                <div class="font-display text-3xl font-extrabold text-white mt-0.5">${slide.newPct}</div>
-                <div class="text-[11px] text-white/70">Of all 2026 artists</div>
+              <div class="text-right">
+                <div class="font-display text-2xl font-extrabold text-pink-300">${slide.newPct}</div>
+                <div class="text-[11px] text-white/70">of your 2026 roster</div>
               </div>
             </div>
+            ${discRows}
+          </div>
+        `;
+      }
 
-            <div class="space-y-1.5 animate-stagger-2">
-              ${discRows}
+      // SLIDE 8: CUSTOM 3-DAY FESTIVAL LINEUP POSTER
+      else if (currentSlide === 7) {
+        const fest = slide.festival;
+        const dayBlocks = fest.days.map((d, idx) => `
+          <div class="p-3 rounded-2xl ${idx === 1 ? 'bg-gradient-to-r from-amber-400/25 to-pink-500/25 border border-amber-300/40' : 'bg-black/40 border border-white/15'} text-center">
+            <div class="text-[9px] font-mono-code font-bold tracking-[0.2em] uppercase text-amber-300 mb-1">${d.day}</div>
+            <div class="font-display text-2xl sm:text-[26px] font-extrabold tracking-tight text-white leading-none mb-1.5">${d.headliner}</div>
+            <div class="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-[10px] font-bold tracking-wider text-white/85">
+              ${d.subs.map((sub, si) => `<span>${sub}</span>${si < d.subs.length - 1 ? '<span class="text-pink-400">•</span>' : ''}`).join("")}
+            </div>
+          </div>
+        `).join("");
+
+        html = `
+          ${headerBlock}
+          <div class="pointer-events-auto my-auto space-y-2.5 animate-stagger-1">
+            <div class="p-3.5 rounded-3xl bg-gradient-to-b from-white/12 to-black/50 border border-white/20 shadow-2xl space-y-2.5">
+              <div class="flex items-center justify-between border-b border-white/15 pb-2">
+                <span class="font-display text-sm font-extrabold tracking-wider text-amber-300">${fest.title}</span>
+                <span class="font-mono-code text-[9px] text-white/70">${fest.location}</span>
+              </div>
+              <div class="space-y-2">
+                ${dayBlocks}
+              </div>
+              <div class="pt-1 text-center font-mono-code text-[9px] tracking-widest text-white/55 uppercase">
+                CURATED BY ${appData.username.toUpperCase()} · PASSES SOLD OUT
+              </div>
             </div>
           </div>
         `;
       }
 
-      // SLIDE 8: MONTH-BY-MONTH ARC & SHAREABLE RECEIPT CARD
-      else if (currentSlide === 7) {
+      // SLIDE 9: FRIEND COMPATIBILITY POLL
+      else if (currentSlide === 8) {
+        const answeredCount = pollAnswers.filter(a => a !== null).length;
+        const totalScore = pollAnswers.reduce((acc, val) => acc + (val || 0), 0);
+        let verdictLabel = "Answer all 3 questions to unlock your score";
+        if (answeredCount === 3) {
+          if (totalScore >= 85) verdictLabel = `${totalScore}% Soulmate — Aux cord is yours immediately.`;
+          else if (totalScore >= 55) verdictLabel = `${totalScore}% Co-Pilot — You survive the pregame and the 2 AM shift.`;
+          else verdictLabel = `${totalScore}% Casual — You'd tap out before track 15 of Samm Henshaw.`;
+        }
+
+        const qHtml = slide.questions.map((item, qi) => `
+          <div class="p-2.5 rounded-2xl bg-black/40 border border-white/12 space-y-1.5">
+            <div class="text-[11px] font-bold text-white leading-snug">${item.q}</div>
+            <div class="grid grid-cols-1 gap-1">
+              ${item.options.map((opt, oi) => {
+                const isChosen = pollAnswers[qi] === opt.pts && window._pollChoiceIdx?.[qi] === oi;
+                return `
+                  <button type="button" data-q-idx="${qi}" data-opt-idx="${oi}" data-pts="${opt.pts}" class="poll-opt-btn cursor-pointer text-left px-2.5 py-1.5 rounded-xl text-[11px] font-medium transition border ${isChosen ? 'bg-cyan-400 text-black font-bold border-cyan-300 shadow' : 'bg-white/8 text-white/85 border-white/10 hover:bg-white/15'}">
+                    ${opt.label}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `).join("");
+
+        html = `
+          ${headerBlock}
+          <div class="pointer-events-auto space-y-2 my-auto animate-stagger-1">
+            ${qHtml}
+            <div class="p-3 rounded-2xl bg-gradient-to-r from-violet-500/30 to-cyan-500/30 border border-white/20 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-[9px] font-bold uppercase tracking-wider text-cyan-200">Compatibility Verdict</div>
+                <div class="text-xs font-bold text-white leading-tight mt-0.5">${verdictLabel}</div>
+              </div>
+              ${answeredCount === 3 ? `
+                <button type="button" id="btn-copy-poll" class="cursor-pointer shrink-0 px-3 py-2 rounded-xl bg-white text-black font-bold text-[11px] shadow active:scale-95 transition">
+                  Copy Score
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      // SLIDE 10: MONTH-BY-MONTH ARC, BUILD YOUR OWN & SHAREABLE RECEIPT CARD
+      else if (currentSlide === 9) {
         const maxMonthPlays = Math.max(...slide.months.map(m => m.plays));
-        const activeM = slide.months[selectedMonthIdx];
+        const activeM = slide.months[selectedMonthIdx] || slide.months[0];
+        const s0 = appData.slides[0];
+        const s1 = appData.slides[1];
+        const s2 = appData.slides[2];
+        const s3 = appData.slides[3];
 
         const monthBarsHtml = slide.months.map((m, idx) => {
           const hPct = Math.max(22, Math.round((m.plays / maxMonthPlays) * 100));
           const isSelected = idx === selectedMonthIdx;
           return `
-            <button data-month-idx="${idx}" class="month-bar-btn relative z-30 flex flex-col items-center justify-end h-20 group focus:outline-none">
+            <button data-month-idx="${idx}" class="month-bar-btn relative z-30 flex flex-col items-center justify-end h-16 group focus:outline-none">
               <div class="w-full rounded-t-md transition-all duration-300 ${isSelected ? 'bg-gradient-to-t from-pink-500 to-amber-300 shadow-[0_0_12px_rgba(244,114,182,0.8)]' : 'bg-white/25 group-hover:bg-white/45'}" style="height: ${hPct}%"></div>
-              <span class="text-[9px] font-mono-code mt-1 ${isSelected ? 'text-amber-300 font-bold' : 'text-white/60'}">${m.m}</span>
+              <span class="text-[8px] font-mono-code mt-1 ${isSelected ? 'text-amber-300 font-bold' : 'text-white/60'}">${m.m}</span>
             </button>
           `;
         }).join("");
 
         html = `
-          <div class="space-y-2.5 animate-kinetic">
+          <div class="pointer-events-auto space-y-2 animate-kinetic">
             <!-- Archetype Badge -->
-            <div class="p-3 rounded-3xl bg-gradient-to-r from-pink-500/30 via-fuchsia-500/25 to-cyan-500/30 border border-white/25">
-              <div class="text-[10px] font-bold uppercase tracking-widest text-pink-200">2026 Listener Archetype</div>
-              <div class="font-display text-lg sm:text-xl font-extrabold text-white leading-tight mt-0.5">
+            <div class="p-2.5 rounded-3xl bg-gradient-to-r from-pink-500/30 via-fuchsia-500/25 to-cyan-500/30 border border-white/25">
+              <div class="text-[9px] font-bold uppercase tracking-widest text-pink-200">2026 Listener Archetype</div>
+              <div class="font-display text-base sm:text-lg font-extrabold text-white leading-tight mt-0.5">
                 ${appData.archetype}
               </div>
             </div>
 
             <!-- Interactive 12-Month Sparkline Selector -->
-            <div class="relative z-30 p-3 rounded-3xl bg-black/40 border border-white/15">
-              <div class="flex items-center justify-between text-[10px] text-white/65 mb-1.5">
-                <span class="font-bold uppercase tracking-wider">2026 Monthly Arc (Tap a month)</span>
+            <div class="relative z-30 p-2.5 rounded-3xl bg-black/40 border border-white/15">
+              <div class="flex items-center justify-between text-[10px] text-white/65 mb-1">
+                <span class="font-bold uppercase tracking-wider">Monthly Arc (Tap a month)</span>
                 <span class="font-mono-code text-amber-300 font-bold">${activeM.m}: ${activeM.plays.toLocaleString()} plays</span>
               </div>
               <div class="grid grid-cols-12 gap-1 items-end pt-1">
                 ${monthBarsHtml}
               </div>
-              <div class="mt-2 pt-2 border-t border-white/10 flex items-center justify-between text-[11px]">
+              <div class="mt-1.5 pt-1.5 border-t border-white/10 flex items-center justify-between text-[11px]">
                 <span class="text-white/85 truncate pr-2">
                   <strong class="text-pink-300">#1 Track:</strong> ${activeM.artist} – “${activeM.track}”
                 </span>
@@ -1243,35 +1522,36 @@
             </div>
 
             <!-- Shareable Thermal Receipt Card -->
-            <div class="receipt-paper rounded-xl p-3.5 my-2 font-mono-code text-[11px]">
-              <div class="text-center border-b border-dashed border-black/30 pb-2 mb-2">
+            <div class="receipt-paper rounded-xl p-3 my-1.5 font-mono-code text-[10.5px]">
+              <div class="text-center border-b border-dashed border-black/30 pb-1.5 mb-1.5">
                 <div class="font-extrabold text-xs tracking-widest uppercase">LAST.FM WRAPPED · 2026</div>
-                <div class="text-[10px] text-black/65">USER: ${appData.username.toUpperCase()} · ROAST EDITION</div>
+                <div class="text-[9.5px] text-black/65">USER: ${appData.username.toUpperCase()} · ROAST EDITION</div>
               </div>
 
-              <div class="space-y-1 border-b border-dashed border-black/30 pb-2 mb-2">
-                <div class="flex justify-between"><span>TOTAL SCROBBLES</span><span class="font-bold">11,214</span></div>
-                <div class="flex justify-between"><span>ACTIVE DAYS / STREAK</span><span class="font-bold">323d / 64d</span></div>
-                <div class="flex justify-between"><span>#1 ARTIST</span><span class="font-bold">Samm Henshaw (870)</span></div>
-                <div class="flex justify-between"><span>#2 ARTIST (NEW)</span><span class="font-bold">Olivia Dean (706)</span></div>
-                <div class="flex justify-between"><span>#1 TRACK</span><span class="font-bold">Don't Give It Up (42)</span></div>
-                <div class="flex justify-between"><span>PEAK BINGE</span><span class="font-bold">73 plays (Jan 29)</span></div>
+              <div class="space-y-0.5 border-b border-dashed border-black/30 pb-1.5 mb-1.5">
+                <div class="flex justify-between"><span>TOTAL SCROBBLES</span><span class="font-bold">${s0.stats.totalScrobbles.toLocaleString()}</span></div>
+                <div class="flex justify-between"><span>ACTIVE DAYS / STREAK</span><span class="font-bold">${s0.stats.activeDays}d / ${s0.stats.streakDays}d</span></div>
+                <div class="flex justify-between"><span>#1 ARTIST</span><span class="font-bold truncate max-w-[165px]">${s1.artists[0].name} (${s1.artists[0].plays})</span></div>
+                <div class="flex justify-between"><span>#2 ARTIST</span><span class="font-bold truncate max-w-[165px]">${s1.artists[1].name} (${s1.artists[1].plays})</span></div>
+                <div class="flex justify-between"><span>#1 TRACK</span><span class="font-bold truncate max-w-[165px]">${s2.tracks[0].title} (${s2.tracks[0].plays})</span></div>
+                <div class="flex justify-between"><span>PEAK BINGE</span><span class="font-bold">${s3.binges[0].plays} plays (${s3.binges[0].date})</span></div>
               </div>
 
-              <div class="text-[10px] leading-snug text-black/80">
+              <div class="text-[9.5px] leading-snug text-black/80">
                 <span class="font-bold">2027 FORECAST:</span> ${appData.prediction2027}
               </div>
             </div>
 
-            <!-- Share & Screenshot Action Buttons (z-30 above tap zones) -->
-            <div class="relative z-30 grid grid-cols-2 gap-2 pt-1">
-              <button id="btn-copy-receipt" class="py-2.5 px-3 rounded-2xl bg-gradient-to-r from-pink-500 to-amber-400 text-black font-bold text-xs flex items-center justify-center gap-1.5 shadow-lg active:scale-95 transition">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-                <span>Copy Share Text</span>
+            <!-- Share, Screenshot & Build Your Own Action Buttons -->
+            <div class="relative z-30 grid grid-cols-3 gap-1.5 pt-0.5">
+              <button id="btn-copy-receipt" class="py-2 px-2 rounded-2xl bg-gradient-to-r from-pink-500 to-amber-400 text-black font-bold text-[11px] flex items-center justify-center gap-1 shadow-lg active:scale-95 transition">
+                <span>Copy Text</span>
               </button>
-              <button id="btn-screenshot-view" class="py-2.5 px-3 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/20 text-white font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95 transition">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg>
-                <span>Screenshot View</span>
+              <button id="btn-screenshot-view" class="py-2 px-2 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/20 text-white font-bold text-[11px] flex items-center justify-center gap-1 active:scale-95 transition">
+                <span>Clean Shot</span>
+              </button>
+              <button id="btn-open-byo" class="py-2 px-2 rounded-2xl bg-cyan-400/20 hover:bg-cyan-400/30 border border-cyan-300/40 text-cyan-200 font-bold text-[11px] flex items-center justify-center gap-1 active:scale-95 transition">
+                <span>+ Your CSV</span>
               </button>
             </div>
           </div>
@@ -1298,7 +1578,7 @@
         });
       });
 
-      // Slide 3 Album Rows & Back Button
+      // Slide 3 Album Drill-Down Rows
       document.querySelectorAll(".album-row-btn").forEach(btn => {
         btn.addEventListener("pointerdown", (e) => e.stopPropagation());
         btn.addEventListener("click", (e) => {
@@ -1320,7 +1600,7 @@
         });
       }
 
-      // Slide 6 Interactive 24-Hour Bars & Quick-Jump Pills
+      // Slide 6 24-Hour Clock Bars & Quick-Jump Pills
       document.querySelectorAll(".hour-select-btn").forEach(btn => {
         btn.addEventListener("pointerdown", (e) => e.stopPropagation());
         btn.addEventListener("click", (e) => {
@@ -1331,7 +1611,7 @@
         });
       });
 
-      // Slide 8 Month Selector Bars
+      // Slide 10 Month Selector Bars
       document.querySelectorAll(".month-bar-btn").forEach(btn => {
         btn.addEventListener("pointerdown", (e) => e.stopPropagation());
         btn.addEventListener("click", (e) => {
@@ -1342,7 +1622,33 @@
         });
       });
 
-      // Slide 7 Copy Receipt Text
+      // Slide 9 Poll Option Buttons
+      document.querySelectorAll(".poll-opt-btn").forEach(btn => {
+        btn.addEventListener("pointerdown", (e) => e.stopPropagation());
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          playTapTick();
+          const qi = parseInt(btn.getAttribute("data-q-idx"), 10);
+          const oi = parseInt(btn.getAttribute("data-opt-idx"), 10);
+          const pts = parseInt(btn.getAttribute("data-pts"), 10);
+          window._pollChoiceIdx = window._pollChoiceIdx || [null, null, null];
+          window._pollChoiceIdx[qi] = oi;
+          pollAnswers[qi] = pts;
+          renderSlide();
+        });
+      });
+
+      const copyPollBtn = document.getElementById("btn-copy-poll");
+      if (copyPollBtn) {
+        copyPollBtn.addEventListener("pointerdown", (e) => e.stopPropagation());
+        copyPollBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const score = pollAnswers.reduce((a, b) => a + (b || 0), 0);
+          copyTextToClipboard(`🎧 I scored ${score}% compatibility on ${appData.username}'s 2026 Last.fm Wrapped Roast!`);
+        });
+      }
+
+      // Slide 10 Copy Receipt Text
       const copyBtn = document.getElementById("btn-copy-receipt");
       if (copyBtn) {
         copyBtn.addEventListener("pointerdown", (e) => e.stopPropagation());
@@ -1353,7 +1659,7 @@
         });
       }
 
-      // Slide 7 Screenshot Clean View Toggle
+      // Slide 10 Screenshot Clean View Toggle
       const shotBtn = document.getElementById("btn-screenshot-view");
       if (shotBtn) {
         shotBtn.addEventListener("pointerdown", (e) => e.stopPropagation());
@@ -1361,6 +1667,18 @@
           e.stopPropagation();
           playTapTick();
           toggleScreenshotMode(true);
+        });
+      }
+
+      // Slide 10 Build Your Own CSV Trigger
+      const openByoBtn = document.getElementById("btn-open-byo");
+      if (openByoBtn) {
+        openByoBtn.addEventListener("pointerdown", (e) => e.stopPropagation());
+        openByoBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          isPaused = true;
+          syncPauseIcons();
+          document.getElementById("csv-modal").classList.remove("hidden");
         });
       }
     }
@@ -1394,7 +1712,7 @@
       if (index >= totalSlides) index = 0;
       currentSlide = index;
       slideElapsedMs = 0;
-      playSlideChime(currentSlide);
+      startSlideSoundtrack(currentSlide);
       renderSlide();
     }
 
@@ -1404,7 +1722,6 @@
 
     function prevSlide() {
       if (slideElapsedMs > 1800 && currentSlide > 0) {
-        // Restart current slide if partway through, or go back on quick tap
         slideElapsedMs = 0;
         updateProgressUI();
       } else {
@@ -1434,15 +1751,16 @@
       e.stopPropagation();
       soundEnabled = !soundEnabled;
       if (soundEnabled) {
-        await initAudio();
         iconSoundOff.classList.add("hidden");
         iconSoundOn.classList.remove("hidden");
-        playSlideChime(currentSlide);
-        showToast("Synth sound effects ON");
+        await startSlideSoundtrack(currentSlide);
+        showToast(nowPlayingLabel ? `Playing: ${nowPlayingLabel}` : "Slide-adaptive music ON");
       } else {
+        stopAllSlideAudio();
         iconSoundOff.classList.remove("hidden");
         iconSoundOn.classList.add("hidden");
-        showToast("Sound muted");
+        document.getElementById("sound-badge-text").textContent = "Audio";
+        showToast("Audio muted");
       }
     });
 
@@ -1460,7 +1778,6 @@
       const heldMs = performance.now() - pressStartTime;
       isHolding = false;
       syncPauseIcons();
-      // Only navigate if it was a quick tap (< 260ms), not a long press-and-hold
       if (heldMs < 260) {
         if (direction === "prev") prevSlide();
         if (direction === "next") nextSlide();
@@ -1540,7 +1857,9 @@
       appData.slides[currentSlide].headline = editHeadline.value.trim() || appData.slides[currentSlide].headline;
       appData.slides[currentSlide].subtitle = editSubtitle.value.trim() || appData.slides[currentSlide].subtitle;
       appData.prediction2027 = editPrediction.value.trim() || appData.prediction2027;
+      useRealSongPreviews = document.getElementById("toggle-real-previews").checked;
       customizeDrawer.classList.add("hidden");
+      if (soundEnabled) startSlideSoundtrack(currentSlide);
       renderSlide();
       showToast("Customizations applied!");
     });
@@ -1548,8 +1867,228 @@
     document.getElementById("reset-edits").addEventListener("click", () => {
       appData = JSON.parse(JSON.stringify(DEFAULT_WRAPPED_DATA));
       customizeDrawer.classList.add("hidden");
-      renderSlide();
+      initChrome();
+      goToSlide(0);
       showToast("Reset to verified 2026 defaults");
+    });
+
+    // =========================================================================
+    // CLIENT-SIDE "BUILD YOUR OWN" LAST.FM CSV PARSER
+    // =========================================================================
+    function parseCsvLine(line) {
+      const out = [];
+      let cur = "";
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+          else inQuotes = !inQuotes;
+        } else if (ch === ',' && !inQuotes) {
+          out.push(cur.trim());
+          cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      out.push(cur.trim());
+      return out;
+    }
+
+    function buildWrappedFromCsvText(csvText, handleInput, yearFilter) {
+      const lines = csvText.split(/\r?\n/).filter(l => l.trim().length > 0);
+      if (lines.length < 2) throw new Error("CSV appears empty.");
+      const headers = parseCsvLine(lines[0]).map(h => h.toLowerCase());
+      const utsIdx = headers.indexOf("uts");
+      const artistIdx = headers.indexOf("artist");
+      const albumIdx = headers.indexOf("album");
+      const trackIdx = headers.indexOf("track");
+      if (artistIdx === -1 || trackIdx === -1) {
+        throw new Error("Missing artist or track columns.");
+      }
+
+      const rows = [];
+      const priorArtists = new Set();
+      for (let i = 1; i < lines.length; i++) {
+        const cols = parseCsvLine(lines[i]);
+        const artist = cols[artistIdx] || "Unknown Artist";
+        const album = albumIdx !== -1 ? (cols[albumIdx] || "Single") : "Single";
+        const track = cols[trackIdx] || "Unknown Track";
+        const uts = utsIdx !== -1 ? parseInt(cols[utsIdx], 10) : 0;
+        const dt = uts ? new Date(uts * 1000) : new Date();
+        const yr = String(dt.getFullYear());
+        if (yearFilter !== "ALL" && yr !== yearFilter) {
+          if (yr < yearFilter) priorArtists.add(artist);
+          continue;
+        }
+        rows.push({ artist, album, track, dt, uts });
+      }
+      if (rows.length === 0) throw new Error(`No scrobbles found for ${yearFilter}.`);
+
+      const artistCounts = {};
+      const trackCounts = {};
+      const albumCounts = {};
+      const dayCounts = {};
+      const dayArtistCounts = {};
+      const hourBuckets = Array.from({ length: 24 }, (_, h) => ({
+        h,
+        short: h === 0 ? "12a" : h < 12 ? `${h}a` : h === 12 ? "12p" : `${h - 12}p`,
+        label: h === 0 ? "12:00 AM" : h < 12 ? `${h}:00 AM` : h === 12 ? "12:00 PM" : `${h - 12}:00 PM`,
+        tag: "Peak Rotation",
+        total: 0,
+        artists: {},
+        tracks: {}
+      }));
+      const monthBuckets = Array.from({ length: 12 }, (_, m) => ({
+        m: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m],
+        plays: 0,
+        tracks: {}
+      }));
+      let dp = [0, 0, 0, 0];
+
+      rows.forEach(r => {
+        artistCounts[r.artist] = (artistCounts[r.artist] || 0) + 1;
+        const tk = `${r.artist}|||${r.track}`;
+        trackCounts[tk] = (trackCounts[tk] || 0) + 1;
+        const ak = `${r.artist}|||${r.album}`;
+        albumCounts[ak] = (albumCounts[ak] || 0) + 1;
+
+        const dayKey = r.dt.toISOString().slice(0, 10);
+        dayCounts[dayKey] = (dayCounts[dayKey] || 0) + 1;
+        const daKey = `${dayKey}|||${r.artist}`;
+        dayArtistCounts[daKey] = (dayArtistCounts[daKey] || 0) + 1;
+
+        const hr = r.dt.getHours();
+        hourBuckets[hr].total++;
+        hourBuckets[hr].artists[r.artist] = (hourBuckets[hr].artists[r.artist] || 0) + 1;
+        hourBuckets[hr].tracks[tk] = (hourBuckets[hr].tracks[tk] || 0) + 1;
+
+        if (hr >= 12 && hr < 18) dp[0]++;
+        else if (hr >= 18) dp[1]++;
+        else if (hr >= 5 && hr < 12) dp[2]++;
+        else dp[3]++;
+
+        const mo = r.dt.getMonth();
+        monthBuckets[mo].plays++;
+        monthBuckets[mo].tracks[tk] = (monthBuckets[mo].tracks[tk] || 0) + 1;
+      });
+
+      const topArtists = Object.entries(artistCounts).sort((a, b) => b[1] - a[1]).slice(0, 10)
+        .map(([name, plays], i) => ({ rank: i + 1, name, plays, note: i === 0 ? "Undisputed #1" : "Heavy Rotation" }));
+      const topTracks = Object.entries(trackCounts).sort((a, b) => b[1] - a[1]).slice(0, 10)
+        .map(([k, plays], i) => { const [artist, title] = k.split("|||"); return { rank: i + 1, artist, title, plays }; });
+      const topAlbums = Object.entries(albumCounts).sort((a, b) => b[1] - a[1]).slice(0, 5)
+        .map(([k, plays], i) => {
+          const [artist, title] = k.split("|||");
+          return { rank: i + 1, artist, title, plays, tracks: topTracks.filter(t => t.artist === artist).slice(0, 4) };
+        });
+
+      const topBinges = Object.entries(dayArtistCounts).sort((a, b) => b[1] - a[1]).slice(0, 3)
+        .map(([k, plays]) => {
+          const [date, artist] = k.split("|||");
+          return { date, artist, plays, badge: "MARATHON", quip: `${plays} plays of ${artist} in a single 24-hour window.` };
+        });
+
+      const activeDays = Object.keys(dayCounts).length;
+      const peakDayEntry = Object.entries(dayCounts).sort((a, b) => b[1] - a[1])[0];
+      const newArtistsList = Object.entries(artistCounts).filter(([a]) => !priorArtists.has(a)).sort((a, b) => b[1] - a[1]);
+
+      const formattedHours = hourBuckets.map(hb => {
+        const sortedA = Object.entries(hb.artists).sort((a, b) => b[1] - a[1]);
+        const sortedT = Object.entries(hb.tracks).sort((a, b) => b[1] - a[1]);
+        const topA = sortedA[0] || ["None", 0];
+        const runA = sortedA[1] ? `${sortedA[1][0]} (${sortedA[1][1]})` : "None";
+        const topT = sortedT[0] ? `${sortedT[0][0].replace("|||", " — ")} (${sortedT[0][1]})` : "—";
+        return { h: hb.h, short: hb.short, label: hb.label, tag: hb.tag, total: hb.total, artist: topA[0], artistPlays: topA[1], runnerUp: runA, topTrack: topT };
+      });
+
+      const formattedMonths = monthBuckets.map(mb => {
+        const topT = Object.entries(mb.tracks).sort((a, b) => b[1] - a[1])[0];
+        const [art, trk] = topT ? topT[0].split("|||") : ["—", "No plays"];
+        return { m: mb.m, plays: mb.plays, artist: art, track: trk, trackPlays: topT ? topT[1] : 0 };
+      });
+
+      const peakHourObj = [...formattedHours].sort((a, b) => b.total - a.total)[0];
+      const handle = handleInput.trim() || "CustomListener";
+
+      const nextData = JSON.parse(JSON.stringify(DEFAULT_WRAPPED_DATA));
+      nextData.username = handle;
+      nextData.dateRange = `${yearFilter === "ALL" ? "All-Time" : yearFilter} · Custom Last.fm CSV`;
+      nextData.slides[0].headline = `${rows.length.toLocaleString()} Plays of Pure Commitment`;
+      nextData.slides[0].subtitle = `${activeDays} active days logged. Here is what your actual CSV says about your listening habits.`;
+      nextData.slides[0].songQuery = `${topTracks[0].artist} ${topTracks[0].title}`;
+      nextData.slides[0].stats = {
+        totalScrobbles: rows.length,
+        activeDays,
+        possibleDays: 365,
+        avgPerDay: (rows.length / Math.max(1, activeDays)).toFixed(1),
+        medianPerDay: (rows.length / Math.max(1, activeDays)).toFixed(1),
+        streakDays: Math.min(activeDays, 30),
+        streakRange: `${yearFilter} Active Run`,
+        peakDay: peakDayEntry[0],
+        peakDayPlays: peakDayEntry[1],
+        uniqueArtists: Object.keys(artistCounts).length.toLocaleString(),
+        uniqueTracks: Object.keys(trackCounts).length.toLocaleString(),
+        uniqueAlbums: Object.keys(albumCounts).length.toLocaleString()
+      };
+      nextData.slides[1].artists = topArtists;
+      nextData.slides[1].songQuery = topArtists[1] ? topArtists[1].name : topArtists[0].name;
+      nextData.slides[2].tracks = topTracks;
+      nextData.slides[2].albums = topAlbums;
+      nextData.slides[2].songQuery = topTracks[1] ? `${topTracks[1].artist} ${topTracks[1].title}` : `${topTracks[0].artist} ${topTracks[0].title}`;
+      nextData.slides[3].binges = topBinges;
+      nextData.slides[4].peakHour = peakHourObj.label;
+      nextData.slides[4].peakHourPlays = peakHourObj.total;
+      nextData.slides[4].dayparts = [
+        { label: "Afternoon", window: "12pm–5:59pm", plays: dp[0], pct: Number(((dp[0] / rows.length) * 100).toFixed(1)), color: "from-cyan-400 to-blue-500" },
+        { label: "Evening", window: "6pm–11:59pm", plays: dp[1], pct: Number(((dp[1] / rows.length) * 100).toFixed(1)), color: "from-violet-400 to-fuchsia-500" },
+        { label: "Morning", window: "5am–11:59am", plays: dp[2], pct: Number(((dp[2] / rows.length) * 100).toFixed(1)), color: "from-amber-300 to-orange-500" },
+        { label: "Late Night", window: "12am–4:59am", plays: dp[3], pct: Number(((dp[3] / rows.length) * 100).toFixed(1)), color: "from-pink-500 to-rose-600" }
+      ];
+      nextData.slides[5].hours = formattedHours;
+      nextData.slides[6].newCount = newArtistsList.length;
+      nextData.slides[6].newPct = `${((newArtistsList.length / Math.max(1, Object.keys(artistCounts).length)) * 100).toFixed(1)}%`;
+      nextData.slides[6].discoveries = newArtistsList.slice(0, 5).map(([name, plays], i) => ({ rank: i + 1, name, plays, share: "New Discovery" }));
+      nextData.slides[7].festival.title = `${handle.toUpperCase()}FEST`;
+      nextData.slides[7].festival.days[0].headliner = (topArtists[0]?.name || "HEADLINER 1").toUpperCase();
+      nextData.slides[7].festival.days[1].headliner = (topArtists[1]?.name || "HEADLINER 2").toUpperCase();
+      nextData.slides[7].festival.days[2].headliner = (topArtists[2]?.name || "HEADLINER 3").toUpperCase();
+      nextData.slides[9].months = formattedMonths;
+      return nextData;
+    }
+
+    document.getElementById("byo-file-input").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const statusEl = document.getElementById("byo-status");
+      statusEl.textContent = "Crunching scrobbles...";
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const handle = document.getElementById("byo-username").value || file.name.replace(/\.csv$/i, "");
+          const yr = document.getElementById("byo-year").value;
+          appData = buildWrappedFromCsvText(ev.target.result, handle, yr);
+          document.getElementById("csv-modal").classList.add("hidden");
+          selectedMonthIdx = 0;
+          selectedHourIdx = 12;
+          initChrome();
+          goToSlide(0);
+          showToast(`Generated ${appData.username}'s Wrapped!`);
+        } catch (err) {
+          statusEl.textContent = `Error: ${err.message}`;
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("close-csv-modal").addEventListener("click", () => document.getElementById("csv-modal").classList.add("hidden"));
+    document.getElementById("close-csv-modal-2").addEventListener("click", () => document.getElementById("csv-modal").classList.add("hidden"));
+    document.getElementById("byo-restore-momat").addEventListener("click", () => {
+      appData = JSON.parse(JSON.stringify(DEFAULT_WRAPPED_DATA));
+      document.getElementById("csv-modal").classList.add("hidden");
+      initChrome();
+      goToSlide(0);
+      showToast("Restored Momat12's 2026 Wrapped");
     });
 
     // Main RequestAnimationFrame Loop for Auto-Advance Progress
