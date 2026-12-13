@@ -323,10 +323,22 @@
             </div>
           </div>
 
+          <div class="pt-2 border-t border-white/10">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-emerald-300 mb-1">Or Upload Your Own MP3 / WAV / M4A (100% Foolproof)</label>
+            <div class="flex items-center gap-2">
+              <label for="edit-local-audio-file" class="cursor-pointer flex-1 py-2 px-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-center text-[11px] font-bold text-emerald-200 transition">
+                Choose Audio File From Phone/Mac
+              </label>
+              <button type="button" id="btn-clear-local-audio" class="hidden py-2 px-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-[10px] font-bold text-white/80">Clear</button>
+            </div>
+            <div id="edit-local-audio-status" class="text-[10px] text-white/55 mt-1 truncate">No local audio file attached to this slide</div>
+            <input id="edit-local-audio-file" type="file" accept="audio/*" class="hidden" />
+          </div>
+
           <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
             <div>
-              <div class="text-xs font-bold text-white">Real 30s Song Previews</div>
-              <div class="text-[10px] text-white/60">Auto-plays matching 2026 snippet per slide when Audio is ON</div>
+              <div class="text-xs font-bold text-white">Auto-Stream 30s Song Previews</div>
+              <div class="text-[10px] text-white/60">Searches Deezer + iTunes automatically when Audio is ON</div>
             </div>
             <input id="toggle-real-previews" type="checkbox" checked class="w-4 h-4 accent-pink-500 cursor-pointer" />
           </div>
@@ -726,17 +738,18 @@
     let lastTickTime = performance.now();
 
     // =========================================================================
-    // SLIDE-ADAPTIVE REAL MUSIC ENGINE (JSONP + CORS-Free <audio> for iOS Safari & GitHub Pages)
+    // SLIDE-ADAPTIVE MULTI-SOURCE MUSIC ENGINE (Deezer JSONP + iTunes JSONP + Local Audio Upload)
     // =========================================================================
     let soundEnabled = false;
     let useRealSongPreviews = true;
-    let useSynthFallback = false; // Off by default so the weird synth never overrides real songs!
+    let useSynthFallback = false;
     let synth = null;
     let bassSynth = null;
     let slideSeq = null;
     let sharedAudioEl = null;
     let audioUnlocked = false;
     let previewCache = {};
+    let customLocalAudio = {}; // Stores { [slideIdx]: { url, label } } from local audio files
     let nowPlayingLabel = "";
     let audioRequestToken = 0;
 
@@ -757,7 +770,6 @@
     function getOrCreateSharedAudio() {
       if (!sharedAudioEl) {
         sharedAudioEl = new Audio();
-        // IMPORTANT: Do NOT set crossOrigin="anonymous" here — Apple mzstatic audio files block CORS preflight!
         sharedAudioEl.preload = "auto";
         sharedAudioEl.loop = true;
         sharedAudioEl.setAttribute("playsinline", "");
@@ -807,13 +819,15 @@
     function updateNowPlayingBadgeDom() {
       const groove = SLIDE_GROOVES[currentSlide % SLIDE_GROOVES.length];
       const slide = appData.slides[currentSlide];
+      const localItem = customLocalAudio[currentSlide];
+      const targetName = localItem ? localItem.label : (slide?.songQuery || groove.zone);
       const npText = document.getElementById("now-playing-track");
       const npBpm = document.getElementById("now-playing-bpm");
       if (npText) {
         if (soundEnabled) {
-          npText.textContent = nowPlayingLabel || `Loading ${slide?.songQuery || groove.zone}…`;
+          npText.textContent = nowPlayingLabel || `Loading ${targetName}…`;
         } else {
-          npText.textContent = `Tap Audio for ${slide?.songQuery || groove.zone}`;
+          npText.textContent = `Tap Audio for ${targetName}`;
         }
       }
       if (npBpm) {
@@ -869,10 +883,10 @@
       updateNowPlayingBadgeDom();
     }
 
-    // JSONP helper for iTunes Search API (bypasses Safari/Chrome CORS restrictions on GitHub Pages)
-    function fetchItunesJsonp(query) {
+    // Generic JSONP loader with strict timeout & cleanup
+    function loadJsonpUrl(buildUrl) {
       return new Promise((resolve) => {
-        const cbName = "_itunesCb_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
+        const cbName = "_musicCb_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
         const script = document.createElement("script");
         let settled = false;
 
@@ -900,47 +914,92 @@
           resolve(null);
         };
 
-        script.src = `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&media=music&entity=song&limit=3&callback=${cbName}`;
+        script.src = buildUrl(cbName);
         document.head.appendChild(script);
       });
     }
 
-    async function fetchTrackPreviewUrl(query) {
-      if (!query) return null;
-      if (previewCache[query] !== undefined) return previewCache[query];
-
-      // Try standard fetch first, then JSONP fallback if CORS blocks fetch
-      let data = null;
-      try {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 3000);
-        const res = await fetch(
-          `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&media=music&entity=song&limit=3`,
-          { signal: controller.signal }
-        );
-        clearTimeout(timer);
-        if (res.ok) data = await res.json();
-      } catch (e) {}
-
-      if (!data || !data.results) {
-        data = await fetchItunesJsonp(query);
-      }
-
-      if (data && Array.isArray(data.results) && data.results.length > 0) {
-        const hit = data.results.find(r => r.previewUrl) || data.results[0];
-        if (hit && hit.previewUrl) {
-          previewCache[query] = {
-            url: hit.previewUrl,
-            label: `${hit.artistName} — ${hit.trackName}`
+    // Source 1: Deezer Public Search API via JSONP (returns reliable 30s MP3 previews across browsers)
+    async function searchDeezerPreview(query) {
+      const data = await loadJsonpUrl(
+        (cb) => `https://api.deezer.com/search?q=${encodeURIComponent(query)}&limit=5&output=jsonp&callback=${cb}`
+      );
+      if (data && Array.isArray(data.data) && data.data.length > 0) {
+        const hit = data.data.find(item => item.preview && item.preview.startsWith("http"));
+        if (hit) {
+          return {
+            url: hit.preview.replace(/^http:\/\//i, "https://"),
+            label: `${hit.artist?.name || "Artist"} — ${hit.title || query}`
           };
-          return previewCache[query];
         }
       }
-      previewCache[query] = null;
       return null;
     }
 
-    // Plays the actual 30-second song preview for each slide cleanly
+    // Source 2: iTunes Search API via JSONP
+    async function searchItunesPreview(query) {
+      const data = await loadJsonpUrl(
+        (cb) => `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&media=music&entity=song&limit=5&country=US&callback=${cb}`
+      );
+      if (data && Array.isArray(data.results) && data.results.length > 0) {
+        const hit = data.results.find(item => item.previewUrl && item.previewUrl.startsWith("http"));
+        if (hit) {
+          return {
+            url: hit.previewUrl.replace(/^http:\/\//i, "https://"),
+            label: `${hit.artistName} — ${hit.trackName}`
+          };
+        }
+      }
+      return null;
+    }
+
+    // Build progressive query fallbacks (full query -> stripped parentheticals -> artist name only)
+    function buildQueryVariants(rawQuery) {
+      const clean = (rawQuery || "").trim();
+      if (!clean) return [];
+      const variants = [clean];
+      const noParens = clean.replace(/\([^)]*\)/g, "").replace(/\s+/g, " ").trim();
+      if (noParens && noParens !== clean) variants.push(noParens);
+      const words = noParens.split(" ");
+      if (words.length >= 3) {
+        variants.push(words.slice(0, 2).join(" "));
+      }
+      return [...new Set(variants)];
+    }
+
+    // Multi-provider resolver: checks Local Uploaded Audio -> Cache -> Deezer -> iTunes -> Query Fallbacks
+    async function resolveSlideAudio(slideIndex, query) {
+      if (customLocalAudio[slideIndex]) {
+        return customLocalAudio[slideIndex];
+      }
+      if (!query) return null;
+      if (previewCache[query]) return previewCache[query];
+
+      const variants = buildQueryVariants(query);
+      for (const q of variants) {
+        if (previewCache[q]) {
+          previewCache[query] = previewCache[q];
+          return previewCache[q];
+        }
+        // Try Deezer JSONP first (best mobile Safari & GitHub Pages reliability)
+        const dzHit = await searchDeezerPreview(q);
+        if (dzHit) {
+          previewCache[query] = dzHit;
+          previewCache[q] = dzHit;
+          return dzHit;
+        }
+        // Fallback to iTunes JSONP
+        const itHit = await searchItunesPreview(q);
+        if (itHit) {
+          previewCache[query] = itHit;
+          previewCache[q] = itHit;
+          return itHit;
+        }
+      }
+      return null;
+    }
+
+    // Plays the actual song preview or uploaded audio file for each slide cleanly
     async function startSlideSoundtrack(slideIndex, forceReplay = false) {
       const token = ++audioRequestToken;
       const badgeEl = document.getElementById("sound-badge-text");
@@ -959,12 +1018,13 @@
       await unlockAudioEngine();
       if (!soundEnabled || token !== audioRequestToken || currentSlide !== slideIndex) return;
 
-      if (useRealSongPreviews && slide && slide.songQuery) {
-        nowPlayingLabel = `Loading: ${slide.songQuery}…`;
+      if (useRealSongPreviews && (customLocalAudio[slideIndex] || (slide && slide.songQuery))) {
+        const displayTarget = customLocalAudio[slideIndex]?.label || slide.songQuery;
+        nowPlayingLabel = `Finding: ${displayTarget}…`;
         if (badgeEl) badgeEl.textContent = "♫ Load…";
         updateNowPlayingBadgeDom();
 
-        const preview = await fetchTrackPreviewUrl(slide.songQuery);
+        const preview = await resolveSlideAudio(slideIndex, slide.songQuery);
         if (!soundEnabled || token !== audioRequestToken || currentSlide !== slideIndex) return;
 
         if (preview && preview.url) {
@@ -992,8 +1052,8 @@
             return;
           }
         } else {
-          nowPlayingLabel = `No preview found for "${slide.songQuery}"`;
-          if (badgeEl) badgeEl.textContent = "♫ N/A";
+          nowPlayingLabel = `Tap Edit to pick song or upload MP3`;
+          if (badgeEl) badgeEl.textContent = "♫ Custom";
           updateNowPlayingBadgeDom();
         }
       }
@@ -1004,7 +1064,7 @@
     }
 
     function playTapTick() {
-      // Kept silent so UI taps never trigger weird synth bleeps
+      // Kept silent so UI taps never trigger synth bleeps
     }
 
     // DOM References
@@ -1176,7 +1236,7 @@
           <div class="flex items-center gap-2 min-w-0">
             <span class="w-2 h-2 rounded-full shrink-0 ${soundEnabled ? 'bg-emerald-400 animate-ping' : 'bg-white/35'}"></span>
             <span id="now-playing-track" class="text-[11px] font-semibold text-white/90 truncate">
-              ${soundEnabled ? (nowPlayingLabel || `Loading ${slide.songQuery}…`) : `Tap Audio: ${slide.songQuery}`}
+              ${soundEnabled ? (nowPlayingLabel || `Loading ${customLocalAudio[currentSlide]?.label || slide.songQuery}…`) : `Tap Audio: ${customLocalAudio[currentSlide]?.label || slide.songQuery}`}
             </span>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
@@ -2088,14 +2148,44 @@
       editSubtitle.value = slide.subtitle;
       editPrediction.value = appData.prediction2027;
       editSongQuery.value = slide.songQuery || "";
+      const localStat = document.getElementById("edit-local-audio-status");
+      const clearLocalBtn = document.getElementById("btn-clear-local-audio");
+      if (customLocalAudio[currentSlide]) {
+        localStat.textContent = `Attached: ${customLocalAudio[currentSlide].label}`;
+        clearLocalBtn.classList.remove("hidden");
+      } else {
+        localStat.textContent = "No local audio file attached to this slide";
+        clearLocalBtn.classList.add("hidden");
+      }
       customizeDrawer.classList.remove("hidden");
     });
 
     document.querySelectorAll(".song-preset-btn").forEach(btn => {
       btn.addEventListener("click", () => {
+        delete customLocalAudio[currentSlide];
+        document.getElementById("edit-local-audio-status").textContent = "No local audio file attached to this slide";
+        document.getElementById("btn-clear-local-audio").classList.add("hidden");
         editSongQuery.value = btn.getAttribute("data-preset-song");
         appData.slides[currentSlide].moodLabel = btn.getAttribute("data-preset-vibe");
       });
+    });
+
+    document.getElementById("edit-local-audio-file").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const objUrl = URL.createObjectURL(file);
+      const cleanName = file.name.replace(/\.[^/.]+$/, "");
+      customLocalAudio[currentSlide] = { url: objUrl, label: cleanName };
+      document.getElementById("edit-local-audio-status").textContent = `Attached: ${cleanName}`;
+      document.getElementById("btn-clear-local-audio").classList.remove("hidden");
+      showToast(`Loaded "${cleanName}" for Slide ${currentSlide + 1}`);
+    });
+
+    document.getElementById("btn-clear-local-audio").addEventListener("click", () => {
+      delete customLocalAudio[currentSlide];
+      document.getElementById("edit-local-audio-file").value = "";
+      document.getElementById("edit-local-audio-status").textContent = "No local audio file attached to this slide";
+      document.getElementById("btn-clear-local-audio").classList.add("hidden");
     });
 
     document.getElementById("close-drawer").addEventListener("click", () => {
