@@ -660,7 +660,32 @@
           songQuery: "The Bausa Lose Myself",
           moodLabel: "Late-Night Melodic",
           questions: [
-<!-- ... existing ... -->
+            {
+              q: "1. Could you survive 73 plays of Samm Henshaw in a single Thursday?",
+              options: [
+                { label: "Easily — put 'Don't Give It Up' back on repeat (+35%)", pts: 35 },
+                { label: "Maybe 20 plays before I need a breather (+20%)", pts: 20 },
+                { label: "I'm hitting skip by track 4 (+5%)", pts: 5 }
+              ]
+            },
+            {
+              q: "2. It's 2:00 AM in Brooklyn. What is playing on your speakers?",
+              options: [
+                { label: "ANOTR — 'Paradise' or John Summit (+35%)", pts: 35 },
+                { label: "Olivia Dean wind-down R&B (+25%)", pts: 25 },
+                { label: "Nothing, I went to sleep at 11 PM (+5%)", pts: 5 }
+              ]
+            },
+            {
+              q: "3. How often do you discover brand-new artists?",
+              options: [
+                { label: "700+ new artists a year — constant digging (+30%)", pts: 30 },
+                { label: "A few fresh finds every month (+20%)", pts: 20 },
+                { label: "Same 10 playlists since 2018 (+5%)", pts: 5 }
+              ]
+            }
+          ]
+        },
         {
           id: 9,
           tag: "MONTH-BY-MONTH & RECEIPT",
@@ -669,7 +694,41 @@
           songQuery: "Samm Henshaw wait forever",
           moodLabel: "Sunset Outro",
           months: [
-<!-- ... existing ... -->
+            { m: "Jan", plays: 927, artist: "Samm Henshaw", track: "Get Back", trackPlays: 24 },
+            { m: "Feb", plays: 939, artist: "Samm Henshaw", track: "Don't Give It Up", trackPlays: 22 },
+            { m: "Mar", plays: 1020, artist: "Samm Henshaw", track: "Sun and Moon", trackPlays: 19 },
+            { m: "Apr", plays: 882, artist: "Olivia Dean", track: "So Easy (To Fall In Love)", trackPlays: 18 },
+            { m: "May", plays: 762, artist: "Samm Henshaw", track: "closer", trackPlays: 16 },
+            { m: "Jun", plays: 1157, artist: "ANOTR", track: "Paradise", trackPlays: 21 },
+            { m: "Jul", plays: 733, artist: "Calvin Harris", track: "Satisfy", trackPlays: 15 },
+            { m: "Aug", plays: 1083, artist: "Samm Henshaw", track: "Float", trackPlays: 19 },
+            { m: "Sep", plays: 751, artist: "Olivia Dean", track: "Baby Steps", trackPlays: 14 },
+            { m: "Oct", plays: 1361, artist: "John Summit", track: "SHADOWS", trackPlays: 23 },
+            { m: "Nov", plays: 1045, artist: "The Bausa", track: "Lose Myself", trackPlays: 20 },
+            { m: "Dec", plays: 554, artist: "LOOPGARDEN", track: "Sonsonate", trackPlays: 9 }
+          ]
+        }
+      ]
+    };
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    let appData = JSON.parse(JSON.stringify(DEFAULT_WRAPPED_DATA));
+    let currentSlide = 0;
+    let totalSlides = appData.slides.length;
+    let slideElapsedMs = 0;
+    const slideDurationMs = 9500;
+    let isPaused = false;
+    let isHolding = false;
+    let activeTabSlide3 = "tracks";
+    let selectedAlbumIdx = null;
+    let selectedHourIdx = 12;
+    let selectedMonthIdx = 9; // Default to peak month Oct (1,361 plays)
+    let pollAnswers = [null, null, null];
+    let screenshotCleanMode = false;
+    let lastTickTime = performance.now();
+
     // =========================================================================
     // SLIDE-ADAPTIVE MUSIC ENGINE (2026 Tracks + Distinct Sonic Zones)
     // =========================================================================
@@ -1979,22 +2038,6 @@
       if (soundEnabled) startSlideSoundtrack(currentSlide, true);
       renderSlide();
       showToast("Customizations & slide audio updated!");
-    });
-
-    document.getElementById("close-drawer").addEventListener("click", () => {
-      customizeDrawer.classList.add("hidden");
-    });
-
-    document.getElementById("save-edits").addEventListener("click", () => {
-      appData.username = editUsername.value.trim() || "Momat12";
-      appData.slides[currentSlide].headline = editHeadline.value.trim() || appData.slides[currentSlide].headline;
-      appData.slides[currentSlide].subtitle = editSubtitle.value.trim() || appData.slides[currentSlide].subtitle;
-      appData.prediction2027 = editPrediction.value.trim() || appData.prediction2027;
-      useRealSongPreviews = document.getElementById("toggle-real-previews").checked;
-      customizeDrawer.classList.add("hidden");
-      if (soundEnabled) startSlideSoundtrack(currentSlide);
-      renderSlide();
-      showToast("Customizations applied!");
     });
 
     document.getElementById("reset-edits").addEventListener("click", () => {
