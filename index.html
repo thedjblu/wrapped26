@@ -313,12 +313,27 @@
           <textarea id="edit-prediction" rows="2" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/15 text-sm text-white focus:outline-none focus:border-pink-400"></textarea>
         </div>
 
-        <div class="p-3 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-2">
+        <!-- Slide Audio Customizer & 2026 Quick Presets -->
+        <div class="p-3 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
           <div>
-            <div class="text-xs font-bold text-white">Real 30s Song Previews</div>
-            <div class="text-[10px] text-white/60">Auto-plays matching track snippet per slide when Audio is ON</div>
+            <label id="edit-song-label" class="block text-[11px] font-semibold uppercase tracking-wider text-cyan-300 mb-1">Slide Track Query (2026 Rotation)</label>
+            <input id="edit-song-query" type="text" placeholder="Artist - Track Title" class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/15 text-xs text-white focus:outline-none focus:border-cyan-400" />
+            <div class="flex flex-wrap gap-1.5 mt-2">
+              <button type="button" data-preset-song="Samm Henshaw Don't Give It Up" data-preset-vibe="Warm Neo-Soul Rhodes" class="song-preset-btn px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-semibold text-white/85 transition">Samm - Don't Give It Up</button>
+              <button type="button" data-preset-song="Olivia Dean Baby Steps" data-preset-vibe="Velvet R&B Groove" class="song-preset-btn px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-semibold text-white/85 transition">Olivia - Baby Steps</button>
+              <button type="button" data-preset-song="John Summit SHADOWS" data-preset-vibe="Peak-Hour Club Bass" class="song-preset-btn px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-semibold text-white/85 transition">John Summit - SHADOWS</button>
+              <button type="button" data-preset-song="ANOTR Paradise" data-preset-vibe="2 AM Deep House" class="song-preset-btn px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-semibold text-white/85 transition">ANOTR - Paradise</button>
+              <button type="button" data-preset-song="Calvin Harris Satisfy" data-preset-vibe="Festival Euphoria" class="song-preset-btn px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-semibold text-white/85 transition">Calvin Harris - Satisfy</button>
+            </div>
           </div>
-          <input id="toggle-real-previews" type="checkbox" checked class="w-4 h-4 accent-pink-500 cursor-pointer" />
+
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
+            <div>
+              <div class="text-xs font-bold text-white">Real 30s Song Previews</div>
+              <div class="text-[10px] text-white/60">Auto-plays matching 2026 snippet per slide when Audio is ON</div>
+            </div>
+            <input id="toggle-real-previews" type="checkbox" checked class="w-4 h-4 accent-pink-500 cursor-pointer" />
+          </div>
         </div>
 
         <div class="grid grid-cols-2 gap-2.5 pt-3 border-t border-white/10">
@@ -393,6 +408,7 @@
           headline: "11,214 Plays of Pure Commitment",
           subtitle: "323 active days out of 345 through Dec 11. You didn’t just listen to music in 2026—you treated your scrobbler like a full-time shift.",
           songQuery: "Samm Henshaw Don't Give It Up",
+          moodLabel: "Warm Neo-Soul Rhodes",
           stats: {
             totalScrobbles: 11214,
             activeDays: 323,
@@ -413,7 +429,8 @@
           tag: "TOP 10 ARTISTS",
           headline: "Soulful Loyalty Meets Peak-Hour House",
           subtitle: "Samm Henshaw and Olivia Dean ruled the throne, while John Summit, ANOTR, and it’s murph kept the pulse moving.",
-          songQuery: "Olivia Dean So Easy To Fall In Love",
+          songQuery: "Olivia Dean So Easy (To Fall In Love)",
+          moodLabel: "Velvet R&B Groove",
           artists: [
             { rank: 1, name: "Samm Henshaw", plays: 870, note: "Undisputed #1" },
             { rank: 2, name: "Olivia Dean", plays: 706, note: "2026 New Discovery" },
@@ -433,6 +450,7 @@
           headline: "Zero Skips Allowed",
           subtitle: "When you lock onto a Samm Henshaw record or a groove you love, 'skip' isn't in your vocabulary.",
           songQuery: "Samm Henshaw Sun and Moon",
+          moodLabel: "Soulful Pocket",
           tracks: [
             { rank: 1, artist: "Samm Henshaw", title: "Don't Give It Up", plays: 42 },
             { rank: 2, artist: "Samm Henshaw", title: "Sun and Moon", plays: 37 },
@@ -513,6 +531,7 @@
           headline: "Zero Chill Detected",
           subtitle: "Normal people play an artist twice a day. You wake up, pick a target, and run a 70-play marathon.",
           songQuery: "Samm Henshaw Get Back",
+          moodLabel: "Brass-Bounce Funk",
           binges: [
             {
               date: "Jan 29, 2026",
@@ -542,7 +561,8 @@
           tag: "LISTENING CLOCK",
           headline: "Noon Boss, Late-Night Lurker",
           subtitle: "Your biggest hour is 12:00 PM sharp, yet 1,391 scrobbles still happened between midnight and 5:00 AM. Sleep is optional; track IDs are not.",
-          songQuery: "John Summit Where You Are",
+          songQuery: "John Summit SHADOWS",
+          moodLabel: "Peak-Hour Club Bass",
           peakHour: "12:00 PM",
           peakHourPlays: 777,
           dayparts: [
@@ -557,7 +577,8 @@
           tag: "YOUR 24-HOUR SOUNDTRACK",
           headline: "24-Hour Listening Clock",
           subtitle: "Samm owns 14 hours, Olivia owns 7, and ANOTR takes the 2:00 AM house shift. Tap any hour bar below to inspect.",
-          songQuery: "ANOTR Relax My Eyes",
+          songQuery: "ANOTR Paradise",
+          moodLabel: "2 AM Deep House",
           hours: [
             { h: 0, short: "12a", label: "12:00 AM", tag: "Midnight Cooldown", total: 532, artist: "Samm Henshaw", artistPlays: 44, runnerUp: "Olivia Dean (25)", topTrack: "Olivia Dean — So Easy (To Fall In Love) (5)" },
             { h: 1, short: "1a", label: "1:00 AM", tag: "After-Hours Soul", total: 400, artist: "Samm Henshaw", artistPlays: 43, runnerUp: "Olivia Dean (16)", topTrack: "Samm Henshaw — hair down (5)" },
@@ -590,7 +611,8 @@
           tag: "NEW DISCOVERIES",
           headline: "706 Fresh Names",
           subtitle: "48.7% of the 1,451 artists you played in 2026 were brand-new to your Last.fm history—led by Olivia Dean turning a 'new discovery' badge into 706 plays.",
-          songQuery: "it's murph Food for the Soul",
+          songQuery: "Collect 200 Dream",
+          moodLabel: "Hypnotic Afterhours",
           newCount: 706,
           newPct: "48.7%",
           discoveries: [
@@ -606,7 +628,8 @@
           tag: "3-DAY FESTIVAL LINEUP",
           headline: "MOMATFEST 2026",
           subtitle: "Your top 2026 artists billed across three nights—from Friday soul to Saturday peak-hour house and Sunday sunrise grooves.",
-          songQuery: "Calvin Harris Satisfy",
+          songQuery: "it's murph Fade Into Nothing",
+          moodLabel: "Festival Euphoria",
           festival: {
             title: "MOMATFEST '26",
             location: "MIDWOOD · BROOKLYN, NY",
@@ -634,138 +657,171 @@
           tag: "FRIEND VIBE CHECK",
           headline: "Taste Compatibility Poll",
           subtitle: "Send this link to your group chat and see if your friends actually survive your 2026 rotation.",
-          songQuery: "Almost Monday live forever",
+          songQuery: "The Bausa Lose Myself",
+          moodLabel: "Late-Night Melodic",
           questions: [
-            {
-              q: "1. Can you survive 73 Samm Henshaw plays in one day?",
-              options: [
-                { label: "Easy — run it back", pts: 35 },
-                { label: "Maybe 10 tracks max", pts: 20 },
-                { label: "Calling a wellness check", pts: 5 }
-              ]
-            },
-            {
-              q: "2. It's 2:00 AM on a Tuesday. What's playing?",
-              options: [
-                { label: "ANOTR / John Summit house", pts: 35 },
-                { label: "Olivia Dean slow burn", pts: 25 },
-                { label: "I'm asleep like a normal person", pts: 5 }
-              ]
-            },
-            {
-              q: "3. You find a track you love. How many times do you replay it?",
-              options: [
-                { label: "35+ times until the wheels fall off", pts: 30 },
-                { label: "5–10 times this week", pts: 18 },
-                { label: "Once, then shuffle", pts: 5 }
-              ]
-            }
-          ]
-        },
+<!-- ... existing ... -->
         {
           id: 9,
           tag: "MONTH-BY-MONTH & RECEIPT",
           headline: "2026 Listener Archetype",
           subtitle: "From January’s Samm Henshaw warm-up to June’s ANOTR peak and October’s 1,361-play John Summit/GRiZ surge.",
-          songQuery: "Samm Henshaw Float",
+          songQuery: "Samm Henshaw wait forever",
+          moodLabel: "Sunset Outro",
           months: [
-            { m: "Jan", plays: 927, artist: "Samm Henshaw", track: "Get Back", trackPlays: 21 },
-            { m: "Feb", plays: 939, artist: "J. Worra", track: "some ppl fall (David Penn Remix)", trackPlays: 13 },
-            { m: "Mar", plays: 1020, artist: "Bausa", track: "Magnetic", trackPlays: 15 },
-            { m: "Apr", plays: 882, artist: "Ontonic", track: "Universe", trackPlays: 19 },
-            { m: "May", plays: 762, artist: "Calvin Harris", track: "Satisfy", trackPlays: 21 },
-            { m: "Jun", plays: 1157, artist: "ANOTR", track: "Paradise", trackPlays: 26 },
-            { m: "Jul", plays: 733, artist: "lews", track: "Survive", trackPlays: 12 },
-            { m: "Aug", plays: 1083, artist: "JECKETT", track: "Chemical High", trackPlays: 21 },
-            { m: "Sep", plays: 751, artist: "Monkey Safari", track: "Confused", trackPlays: 15 },
-            { m: "Oct", plays: 1361, artist: "John Summit", track: "DON'T BELIEVE IT - GRiZ Remix", trackPlays: 17 },
-            { m: "Nov", plays: 1045, artist: "auguxt", track: "Can't Define", trackPlays: 14 },
-            { m: "Dec*", plays: 554, artist: "Rafael", track: "Go Loco", trackPlays: 9, note: "Through Dec 11" }
-          ]
-        }
-      ]
-    };
-
-    // Clone working state
-    let appData = JSON.parse(JSON.stringify(DEFAULT_WRAPPED_DATA));
-
-    // Story Playback State
-    let currentSlide = 0;
-    let totalSlides = appData.slides.length;
-    let isPaused = false;
-    let isHolding = false;
-    let slideDurationMs = 9500;
-    let slideElapsedMs = 0;
-    let lastTickTime = performance.now();
-    let activeTabSlide3 = "tracks"; // "tracks" or "albums"
-    let selectedAlbumIdx = null;
-    let selectedHourIdx = 12; // Default highlight 12:00 PM (Twin Peak Hour: 777 plays)
-    let selectedMonthIdx = 9; // Default highlight October (peak month: 1,361)
-    let pollAnswers = [null, null, null];
-    let screenshotCleanMode = false;
-
+<!-- ... existing ... -->
     // =========================================================================
-    // SLIDE-ADAPTIVE MUSIC ENGINE (Distinct Synth Grooves + 30s Song Previews)
+    // SLIDE-ADAPTIVE MUSIC ENGINE (2026 Tracks + Distinct Sonic Zones)
     // =========================================================================
     let soundEnabled = false;
     let useRealSongPreviews = true;
     let synth = null;
     let bassSynth = null;
     let slideSeq = null;
-    let currentAudioEl = null;
+    let sharedAudioEl = null; // Single unlocked HTMLAudioElement reused across slides
+    let audioUnlocked = false;
     let previewCache = {};
-    let nowPlayingLabel = "";
+    let nowPlayingLabel = "Warm Neo-Soul Rhodes";
+    let audioRequestToken = 0;
 
-    // 10 distinct musical patterns tailored to each slide's mood
+    // 10 distinct musical zones (timbres, BPMs, chords & basslines) mapped to your 2026 rotation
     const SLIDE_GROOVES = [
-      { bpm: 108, notes: ["C4", "E4", "G4", "B4", "D5", "B4", "G4", "E4"], bass: "C2" },   // 0: Upbeat Intro
-      { bpm: 112, notes: ["D4", "F4", "A4", "C5", "E5", "C5", "A4", "F4"], bass: "D2" },   // 1: Top Artists Soul
-      { bpm: 104, notes: ["F4", "A4", "C5", "E5", "G5", "E5", "C5", "A4"], bass: "F2" },   // 2: Heavy Rotation
-      { bpm: 126, notes: ["E4", "G4", "B4", "E5", "D5", "B4", "G4", "B4"], bass: "E2" },   // 3: Fast Binge Pulse
-      { bpm: 118, notes: ["A3", "C4", "E4", "G4", "B4", "G4", "E4", "C4"], bass: "A1" },   // 4: Daypart Clock
-      { bpm: 124, notes: ["B3", "D#4", "F#4", "A4", "B4", "A4", "F#4", "D#4"], bass: "B1" }, // 5: 24-Hr House Shift
-      { bpm: 114, notes: ["G3", "B3", "D4", "F#4", "A4", "F#4", "D4", "B3"], bass: "G1" }, // 6: Fresh Discoveries
-      { bpm: 128, notes: ["C4", "G4", "A#4", "D5", "F5", "D5", "A#4", "G4"], bass: "C2" }, // 7: Festival Mainstage
-      { bpm: 110, notes: ["F3", "A3", "C4", "E4", "G4", "E4", "C4", "A3"], bass: "F1" },   // 8: Poll Lounge
-      { bpm: 100, notes: ["C4", "E4", "G4", "B4", "C5", "B4", "G4", "E4"], bass: "C2" }    // 9: Receipt Outro
+      { bpm: 102, zone: "Warm Neo-Soul Rhodes", osc: "sine", bassOsc: "triangle", notes: [["C4","E4","G4","B4"], "G4", ["D4","F4","A4","C5"], "A4", ["E4","G4","B4","D5"], "B4", ["F4","A4","C5","E5"], "G4"], bass: "C2" },
+      { bpm: 106, zone: "Velvet R&B Groove", osc: "triangle", bassOsc: "sine", notes: ["F4", ["A4","C5","E5"], "G4", "E4", ["D4","F4","A4"], "C4", "E4", "G4"], bass: "F2" },
+      { bpm: 104, zone: "Soulful Pocket", osc: "sine", bassOsc: "triangle", notes: ["G4", "B4", ["D5","F#5"], "B4", "E4", "G4", ["B4","D5"], "G4"], bass: "G2" },
+      { bpm: 110, zone: "Brass-Bounce Funk", osc: "sawtooth", bassOsc: "triangle", notes: ["E4", "E4", "G4", "A4", "B4", "D5", "B4", "G4"], bass: "E2" },
+      { bpm: 126, zone: "Peak-Hour Club Bass", osc: "sawtooth", bassOsc: "sawtooth", notes: ["F3", "F4", "G#3", "D#4", "C4", "G#4", "F3", "C4"], bass: "F1" },
+      { bpm: 124, zone: "2 AM Deep House", osc: "triangle", bassOsc: "sine", notes: [["A3","C4","E4","G4"], "E4", ["G3","B3","D4","F4"], "D4", ["F3","A3","C4","E4"], "C4", "E4", "G4"], bass: "A1" },
+      { bpm: 123, zone: "Hypnotic Afterhours", osc: "sine", bassOsc: "sine", notes: ["D4", "A4", "F4", "C5", "E4", "B4", "G4", "D5"], bass: "D2" },
+      { bpm: 128, zone: "Festival Euphoria", osc: "sawtooth", bassOsc: "sawtooth", notes: [["C4","G4","C5"], "E5", ["A3","E4","A4"], "C5", ["F3","C4","F4"], "A4", ["G3","D4","G4"], "B4"], bass: "C2" },
+      { bpm: 122, zone: "Late-Night Melodic", osc: "triangle", bassOsc: "triangle", notes: ["B3", "F#4", "D4", "A4", "E4", "B4", "F#4", "C#5"], bass: "B1" },
+      { bpm: 100, zone: "Sunset Outro", osc: "sine", bassOsc: "sine", notes: [["C4","E4","G4","B4"], "E5", "D5", "B4", ["A3","C4","E4","G4"], "C5", "B4", "G4"], bass: "C2" }
     ];
 
-    async function initAudio() {
+    function getOrCreateSharedAudio() {
+      if (!sharedAudioEl) {
+        sharedAudioEl = new Audio();
+        sharedAudioEl.crossOrigin = "anonymous";
+        sharedAudioEl.preload = "auto";
+        sharedAudioEl.loop = true;
+        sharedAudioEl.volume = 0.55;
+      }
+      return sharedAudioEl;
+    }
+
+    async function unlockAudioEngine() {
+      const audio = getOrCreateSharedAudio();
+      if (!audioUnlocked) {
+        try {
+          // Tiny silent WAV unlock so mobile Safari/Chrome keeps the media element unlocked across slide changes
+          audio.src = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+          await audio.play().catch(() => {});
+          audio.pause();
+          audioUnlocked = true;
+        } catch (e) {}
+      }
       if (!synth) {
-        await Tone.start();
-        synth = new Tone.PolySynth(Tone.Synth, {
-          oscillator: { type: "triangle" },
-          envelope: { attack: 0.02, decay: 0.22, sustain: 0.12, release: 0.6 },
-          volume: -16
-        }).toDestination();
-        bassSynth = new Tone.MonoSynth({
-          oscillator: { type: "sine" },
-          envelope: { attack: 0.01, decay: 0.3, sustain: 0.2, release: 0.4 },
-          volume: -18
-        }).toDestination();
+        try {
+          await Tone.start();
+          synth = new Tone.PolySynth(Tone.Synth, {
+            oscillator: { type: "triangle" },
+            envelope: { attack: 0.02, decay: 0.22, sustain: 0.14, release: 0.55 },
+            volume: -16
+          }).toDestination();
+          bassSynth = new Tone.MonoSynth({
+            oscillator: { type: "sine" },
+            envelope: { attack: 0.01, decay: 0.28, sustain: 0.22, release: 0.4 },
+            volume: -17
+          }).toDestination();
+        } catch (e) {}
+      }
+    }
+
+    function stopSynthLoopOnly() {
+      if (slideSeq) {
+        try {
+          slideSeq.stop();
+          slideSeq.dispose();
+        } catch (e) {}
+        slideSeq = null;
+      }
+      if (Tone.Transport && Tone.Transport.state === "started") {
+        try {
+          Tone.Transport.stop();
+          Tone.Transport.position = 0;
+        } catch (e) {}
       }
     }
 
     function stopAllSlideAudio() {
-      if (slideSeq) {
-        slideSeq.stop();
-        slideSeq.dispose();
-        slideSeq = null;
-      }
-      if (Tone.Transport.state === "started") {
-        Tone.Transport.stop();
-      }
-      if (currentAudioEl) {
-        currentAudioEl.pause();
-        currentAudioEl.src = "";
-        currentAudioEl = null;
+      audioRequestToken++;
+      stopSynthLoopOnly();
+      if (sharedAudioEl) {
+        try {
+          sharedAudioEl.pause();
+        } catch (e) {}
       }
     }
 
+    function updateNowPlayingBadgeDom() {
+      const groove = SLIDE_GROOVES[currentSlide % SLIDE_GROOVES.length];
+      const slide = appData.slides[currentSlide];
+      const npText = document.getElementById("now-playing-track");
+      const npBpm = document.getElementById("now-playing-bpm");
+      if (npText) {
+        npText.textContent = soundEnabled
+          ? `${nowPlayingLabel} · ${slide?.moodLabel || groove.zone}`
+          : `Tap Audio for ${slide?.moodLabel || groove.zone}`;
+      }
+      if (npBpm) {
+        npBpm.textContent = `${groove.bpm} BPM`;
+      }
+    }
+
+    async function startSynthGrooveForSlide(slideIndex, token) {
+      await unlockAudioEngine();
+      if (!soundEnabled || token !== audioRequestToken || currentSlide !== slideIndex) return;
+      stopSynthLoopOnly();
+
+      const groove = SLIDE_GROOVES[slideIndex % SLIDE_GROOVES.length];
+      const slide = appData.slides[slideIndex];
+      nowPlayingLabel = `Zone: ${slide?.songQuery || groove.zone}`;
+
+      if (synth && Tone.Transport) {
+        try {
+          synth.set({ oscillator: { type: groove.osc } });
+          if (bassSynth) bassSynth.set({ oscillator: { type: groove.bassOsc } });
+        } catch (e) {}
+        Tone.Transport.bpm.value = groove.bpm;
+        let stepIdx = 0;
+        slideSeq = new Tone.Loop((time) => {
+          const noteOrChord = groove.notes[stepIdx % groove.notes.length];
+          synth.triggerAttackRelease(noteOrChord, Array.isArray(noteOrChord) ? "8n" : "16n", time);
+          if (stepIdx % 2 === 0 && bassSynth) {
+            bassSynth.triggerAttackRelease(groove.bass, "8n", time);
+          }
+          stepIdx++;
+        }, "8n").start(0);
+        Tone.Transport.start("+0.05");
+      }
+
+      const badgeEl = document.getElementById("sound-badge-text");
+      if (badgeEl) badgeEl.textContent = `♫ ${groove.bpm}bpm`;
+      updateNowPlayingBadgeDom();
+    }
+
     async function fetchTrackPreviewUrl(query) {
+      if (!query) return null;
       if (previewCache[query] !== undefined) return previewCache[query];
       try {
-        const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(query)}&media=music&entity=song&limit=1`);
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 3500);
+        const res = await fetch(
+          `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&media=music&entity=song&limit=1`,
+          { signal: controller.signal }
+        );
+        clearTimeout(timer);
+        if (!res.ok) throw new Error("Network response not ok");
         const data = await res.json();
         if (data.results && data.results.length > 0 && data.results[0].previewUrl) {
           previewCache[query] = {
@@ -779,58 +835,67 @@
       return null;
     }
 
-    async function startSlideSoundtrack(slideIndex) {
-      stopAllSlideAudio();
+    // Switches track/groove smoothly across every slide without killing the unlocked audio session
+    async function startSlideSoundtrack(slideIndex, forceReplay = false) {
+      const token = ++audioRequestToken;
       const badgeEl = document.getElementById("sound-badge-text");
+      const slide = appData.slides[slideIndex];
+      const groove = SLIDE_GROOVES[slideIndex % SLIDE_GROOVES.length];
+
+      updateNowPlayingBadgeDom();
+
       if (!soundEnabled) {
+        stopAllSlideAudio();
         if (badgeEl) badgeEl.textContent = "Audio";
         return;
       }
 
-      const slide = appData.slides[slideIndex];
-      // 1. Try playing a real 30-second song preview tailored to this slide
+      await unlockAudioEngine();
+      if (!soundEnabled || token !== audioRequestToken || currentSlide !== slideIndex) return;
+
+      // Keep a gentle synth pulse running immediately while fetching/switching so there's never dead air after Slide 1
+      if (!forceReplay) {
+        await startSynthGrooveForSlide(slideIndex, token);
+      }
+
       if (useRealSongPreviews && slide && slide.songQuery) {
-        if (badgeEl) badgeEl.textContent = "Loading…";
+        if (badgeEl) badgeEl.textContent = "♫ Sync…";
         const preview = await fetchTrackPreviewUrl(slide.songQuery);
-        if (!soundEnabled || currentSlide !== slideIndex) return;
+        if (!soundEnabled || token !== audioRequestToken || currentSlide !== slideIndex) return;
+
         if (preview && preview.url) {
-          const audio = new Audio(preview.url);
-          audio.volume = 0.55;
-          audio.loop = true;
+          const audio = getOrCreateSharedAudio();
           try {
+            if (audio.src !== preview.url) {
+              audio.src = preview.url;
+              audio.load();
+            }
+            audio.currentTime = 0;
+            audio.volume = 0.58;
             await audio.play();
-            currentAudioEl = audio;
+            if (!soundEnabled || token !== audioRequestToken || currentSlide !== slideIndex) return;
+
+            // Hand off cleanly from fallback synth to the real 30s song preview
+            stopSynthLoopOnly();
             nowPlayingLabel = preview.label;
-            if (badgeEl) badgeEl.textContent = "♫ Live";
+            if (badgeEl) badgeEl.textContent = `♫ ${groove.bpm}bpm`;
+            updateNowPlayingBadgeDom();
             return;
           } catch (err) {
-            // Fall back to Tone.js adaptive synth groove if browser blocks audio element
+            // If blocked or CORS/format issue occurs, keep the slide-specific Tone.js synth loop running
+            if (sharedAudioEl) sharedAudioEl.pause();
+            await startSynthGrooveForSlide(slideIndex, token);
           }
         }
       }
-
-      // 2. Fallback / Synth Mode: Slide-specific Tone.js melodic loop
-      await initAudio();
-      if (!soundEnabled || currentSlide !== slideIndex) return;
-      const groove = SLIDE_GROOVES[slideIndex % SLIDE_GROOVES.length];
-      Tone.Transport.bpm.value = groove.bpm;
-      let stepIdx = 0;
-      slideSeq = new Tone.Loop((time) => {
-        const note = groove.notes[stepIdx % groove.notes.length];
-        synth.triggerAttackRelease(note, "16n", time);
-        if (stepIdx % 4 === 0 && bassSynth) {
-          bassSynth.triggerAttackRelease(groove.bass, "8n", time);
-        }
-        stepIdx++;
-      }, "8n").start(0);
-      Tone.Transport.start();
-      if (badgeEl) badgeEl.textContent = `♫ ${groove.bpm}bpm`;
     }
 
     function playTapTick() {
-      if (!soundEnabled || !synth) return;
+      if (!soundEnabled) return;
       try {
-        synth.triggerAttackRelease("G5", "32n", Tone.now(), 0.2);
+        if (synth) {
+          synth.triggerAttackRelease("G5", "32n", Tone.now(), 0.2);
+        }
       } catch (e) {}
     }
 
@@ -997,8 +1062,27 @@
       let html = "";
 
       // Common Slide Header
+      const groove = SLIDE_GROOVES[currentSlide % SLIDE_GROOVES.length];
+      const nowPlayingPill = `
+        <div class="pointer-events-auto mb-2.5 flex items-center justify-between gap-2 px-3 py-1.5 rounded-2xl bg-black/40 border border-white/15 backdrop-blur-md">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2 h-2 rounded-full shrink-0 ${soundEnabled ? 'bg-emerald-400 animate-ping' : 'bg-white/35'}"></span>
+            <span id="now-playing-track" class="text-[11px] font-semibold text-white/90 truncate">
+              ${soundEnabled ? `${nowPlayingLabel} · ${slide.moodLabel || 'Groove'}` : `Tap Audio for ${slide.moodLabel || 'Slide Music'}`}
+            </span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span id="now-playing-bpm" class="text-[10px] font-mono-code font-bold px-1.5 py-0.5 rounded bg-white/10 text-cyan-200">${groove.bpm} BPM</span>
+            <button type="button" id="btn-replay-slide-track" class="cursor-pointer px-2 py-0.5 rounded-lg bg-white/15 hover:bg-white/25 text-[10px] font-bold text-white transition">
+              ↻ Sync
+            </button>
+          </div>
+        </div>
+      `;
+
       const headerBlock = `
         <div class="mb-3 animate-kinetic">
+          ${nowPlayingPill}
           <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/12 border border-white/15 text-[10px] font-bold tracking-widest uppercase text-white/90 mb-2">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
             <span>${slide.tag}</span>
@@ -1569,6 +1653,21 @@
     }
 
     function bindSlideSpecificEvents() {
+      const replayBtn = document.getElementById("btn-replay-slide-track");
+      if (replayBtn) {
+        replayBtn.addEventListener("pointerdown", (e) => e.stopPropagation());
+        replayBtn.addEventListener("click", async (e) => {
+          e.stopPropagation();
+          if (!soundEnabled) {
+            soundEnabled = true;
+            iconSoundOff.classList.add("hidden");
+            iconSoundOn.classList.remove("hidden");
+          }
+          await startSlideSoundtrack(currentSlide, true);
+          showToast(`Synced ${appData.slides[currentSlide].moodLabel || "slide track"}`);
+        });
+      }
+
       // Slide 3 Tabs
       document.querySelectorAll(".slide3-tab").forEach(btn => {
         btn.addEventListener("pointerdown", (e) => e.stopPropagation());
@@ -1756,13 +1855,15 @@
       if (soundEnabled) {
         iconSoundOff.classList.add("hidden");
         iconSoundOn.classList.remove("hidden");
+        await unlockAudioEngine();
         await startSlideSoundtrack(currentSlide);
-        showToast(nowPlayingLabel ? `Playing: ${nowPlayingLabel}` : "Slide-adaptive music ON");
+        showToast(nowPlayingLabel ? `Audio ON: ${nowPlayingLabel}` : "Slide-adaptive music ON");
       } else {
         stopAllSlideAudio();
         iconSoundOff.classList.remove("hidden");
         iconSoundOn.classList.add("hidden");
         document.getElementById("sound-badge-text").textContent = "Audio";
+        updateNowPlayingBadgeDom();
         showToast("Audio muted");
       }
     });
@@ -1771,6 +1872,7 @@
     let pressStartTime = 0;
     function handlePressStart(e) {
       if (e.target.closest("button, a, input, textarea")) return;
+      if (soundEnabled) unlockAudioEngine();
       pressStartTime = performance.now();
       isHolding = true;
       syncPauseIcons();
@@ -1836,7 +1938,9 @@
     const editHeadline = document.getElementById("edit-headline");
     const editSubtitle = document.getElementById("edit-subtitle");
     const editPrediction = document.getElementById("edit-prediction");
+    const editSongQuery = document.getElementById("edit-song-query");
     const editSlideTitleLabel = document.getElementById("edit-slide-title-label");
+    const editSongLabel = document.getElementById("edit-song-label");
 
     document.getElementById("btn-customize").addEventListener("click", (e) => {
       e.stopPropagation();
@@ -1845,10 +1949,36 @@
       const slide = appData.slides[currentSlide];
       editUsername.value = appData.username;
       editSlideTitleLabel.textContent = `Slide ${currentSlide + 1} Headline`;
+      editSongLabel.textContent = `Slide ${currentSlide + 1} Track Query (2026 Rotation)`;
       editHeadline.value = slide.headline;
       editSubtitle.value = slide.subtitle;
       editPrediction.value = appData.prediction2027;
+      editSongQuery.value = slide.songQuery || "";
       customizeDrawer.classList.remove("hidden");
+    });
+
+    document.querySelectorAll(".song-preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        editSongQuery.value = btn.getAttribute("data-preset-song");
+        appData.slides[currentSlide].moodLabel = btn.getAttribute("data-preset-vibe");
+      });
+    });
+
+    document.getElementById("close-drawer").addEventListener("click", () => {
+      customizeDrawer.classList.add("hidden");
+    });
+
+    document.getElementById("save-edits").addEventListener("click", () => {
+      appData.username = editUsername.value.trim() || "Momat12";
+      appData.slides[currentSlide].headline = editHeadline.value.trim() || appData.slides[currentSlide].headline;
+      appData.slides[currentSlide].subtitle = editSubtitle.value.trim() || appData.slides[currentSlide].subtitle;
+      appData.slides[currentSlide].songQuery = editSongQuery.value.trim() || appData.slides[currentSlide].songQuery;
+      appData.prediction2027 = editPrediction.value.trim() || appData.prediction2027;
+      useRealSongPreviews = document.getElementById("toggle-real-previews").checked;
+      customizeDrawer.classList.add("hidden");
+      if (soundEnabled) startSlideSoundtrack(currentSlide, true);
+      renderSlide();
+      showToast("Customizations & slide audio updated!");
     });
 
     document.getElementById("close-drawer").addEventListener("click", () => {
