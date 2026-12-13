@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2026 Last.fm Wrapped: The Roast Edition — Momat12</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-display: 'Syne', sans-serif;
+      --font-body: 'Space Grotesk', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    input, textarea {
+      user-select: text;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: #07070b;
+      color: #ffffff;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      height: 100dvh;
+      width: 100vw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .font-display {
+      font-family: var(--font-display);
+    }
+
+    .font-mono-code {
+      font-family: var(--font-mono);
+    }
+
+    /* Animated Neon Mesh Gradients per Slide */
+    .bg-slide-0 {
+      background: radial-gradient(circle at 15% 20%, #ff2a85 0%, transparent 45%),
+                  radial-gradient(circle at 85% 80%, #4f46e5 0%, transparent 50%),
+                  linear-gradient(145deg, #0d0718 0%, #160c2e 100%);
+    }
+    .bg-slide-1 {
+      background: radial-gradient(circle at 80% 15%, #00f5d4 0%, transparent 45%),
+                  radial-gradient(circle at 20% 85%, #7b2cbf 0%, transparent 50%),
+                  linear-gradient(145deg, #071318 0%, #120b24 100%);
+    }
+    .bg-slide-2 {
+      background: radial-gradient(circle at 20% 25%, #ff9e00 0%, transparent 45%),
+                  radial-gradient(circle at 80% 80%, #ff0054 0%, transparent 50%),
+                  linear-gradient(145deg, #1a0b07 0%, #1d0614 100%);
+    }
+    .bg-slide-3 {
+      background: radial-gradient(circle at 85% 20%, #ff0055 0%, transparent 48%),
+                  radial-gradient(circle at 15% 85%, #ffbe0b 0%, transparent 45%),
+                  linear-gradient(145deg, #1b050d 0%, #140a05 100%);
+    }
+    .bg-slide-4 {
+      background: radial-gradient(circle at 25% 15%, #3a86ff 0%, transparent 48%),
+                  radial-gradient(circle at 80% 85%, #8338ec 0%, transparent 50%),
+                  linear-gradient(145deg, #060d1f 0%, #110824 100%);
+    }
+    .bg-slide-5 {
+      background: radial-gradient(circle at 75% 20%, #06d6a0 0%, transparent 45%),
+                  radial-gradient(circle at 20% 80%, #118ab2 0%, transparent 50%),
+                  linear-gradient(145deg, #041714 0%, #07131e 100%);
+    }
+    .bg-slide-6 {
+      background: radial-gradient(circle at 20% 15%, #f72585 0%, transparent 45%),
+                  radial-gradient(circle at 85% 85%, #4cc9f0 0%, transparent 50%),
+                  linear-gradient(145deg, #13071c 0%, #071324 100%);
+    }
+    .bg-slide-7 {
+      background: radial-gradient(circle at 18% 20%, #f43f5e 0%, transparent 46%),
+                  radial-gradient(circle at 82% 80%, #10b981 0%, transparent 50%),
+                  linear-gradient(145deg, #16081a 0%, #061419 100%);
+    }
+
+    /* Kinetic Typography & Card Entrance */
+    @keyframes slideUpFade {
+      0% {
+        opacity: 0;
+        transform: translateY(22px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes kineticPop {
+      0% {
+        opacity: 0;
+        transform: translateY(14px) skewY(2deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) skewY(0deg);
+      }
+    }
+
+    @keyframes floatBlob {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(12px, -16px) scale(1.06); }
+    }
+
+    .animate-kinetic {
+      animation: kineticPop 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .animate-stagger-1 { animation: slideUpFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.06s both; }
+    .animate-stagger-2 { animation: slideUpFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both; }
+    .animate-stagger-3 { animation: slideUpFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both; }
+    .animate-stagger-4 { animation: slideUpFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.30s both; }
+
+    .ambient-orb {
+      animation: floatBlob 8s ease-in-out infinite;
+    }
+
+    /* Custom Scrollbar for inner lists */
+    .story-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .story-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 999px;
+    }
+    .story-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+    }
+
+    /* Thermal Receipt Serrated Edge */
+    .receipt-paper {
+      background: linear-gradient(180deg, #faf8f5 0%, #f1ede6 100%);
+      color: #141418;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+    .receipt-paper::before,
+    .receipt-paper::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background-size: 16px 8px;
+    }
+    .receipt-paper::before {
+      top: -8px;
+      background-image: radial-gradient(circle at 8px 0px, transparent 8px, #faf8f5 8.5px);
+    }
+    .receipt-paper::after {
+      bottom: -8px;
+      background-image: radial-gradient(circle at 8px 8px, transparent 8px, #f1ede6 8.5px);
+    }
+
+    /* Bar fill animation */
+    .bar-grow {
+      transform-origin: left;
+      transition: width 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Main Story Viewport Container (Mobile-first 9:16 Card on Desktop, Fullscreen on Mobile) -->
+  <div id="story-shell" class="relative w-full h-full sm:w-[430px] sm:h-[92dvh] sm:max-h-[860px] sm:rounded-[34px] sm:border sm:border-white/15 sm:shadow-[0_25px_90px_rgba(0,0,0,0.9)] overflow-hidden flex flex-col justify-between transition-colors duration-500 bg-slide-0">
+
+    <!-- Ambient Animated Glow Orbs -->
+    <div class="pointer-events-none absolute -top-20 -right-20 w-64 h-64 rounded-full bg-white/10 blur-3xl ambient-orb"></div>
+    <div class="pointer-events-none absolute -bottom-24 -left-16 w-72 h-72 rounded-full bg-fuchsia-500/15 blur-3xl ambient-orb" style="animation-delay: -3s;"></div>
+
+    <!-- Top Story HUD: Progress Bars + Header Controls -->
+    <div id="story-hud" class="relative z-30 pt-3 px-3.5 pb-2 bg-gradient-to-b from-black/60 via-black/25 to-transparent">
+      <!-- 8 Segmented Progress Bars -->
+      <div id="progress-container" class="grid grid-cols-8 gap-1.5 mb-3">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- User Badge & Action Buttons -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-pink-500 via-amber-400 to-cyan-400 p-[2px] shrink-0">
+            <div class="w-full h-full rounded-full bg-black/90 flex items-center justify-center text-xs font-bold tracking-tighter">
+              M12
+            </div>
+          </div>
+          <div class="truncate">
+            <div class="flex items-center gap-1.5">
+              <span id="hud-username" class="text-xs font-bold tracking-wide text-white truncate">Momat12</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-white/15 text-white/90 font-semibold">2026 WRAPPED</span>
+            </div>
+            <p id="hud-slide-label" class="text-[11px] text-white/65 truncate">1 / 7 · The Big Picture</p>
+          </div>
+        </div>
+
+        <!-- Controls: Auto-play, Sound, Customize -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-pause" title="Pause / Resume Auto-Advance (Space)" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 flex items-center justify-center transition" aria-label="Pause or play story">
+            <svg id="icon-pause" class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+            <svg id="icon-play" class="w-4 h-4 text-white hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+
+          <button id="btn-sound" title="Toggle Ambient Synth & Click SFX" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 flex items-center justify-center transition" aria-label="Toggle sound">
+            <svg id="icon-sound-off" class="w-4 h-4 text-white/75" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/></svg>
+            <svg id="icon-sound-on" class="w-4 h-4 text-emerald-300 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/></svg>
+          </button>
+
+          <button id="btn-customize" title="Customize Headlines & Roast Copy" class="px-2.5 h-8 rounded-full bg-white/15 hover:bg-white/25 active:scale-95 text-[11px] font-semibold tracking-wide flex items-center gap-1 transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+            <span>Edit</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tap Zones (Left 32% = Previous, Right 68% = Next; Hold anywhere = Pause) -->
+    <div id="tap-prev" class="absolute inset-y-16 left-0 w-[30%] z-20 cursor-pointer" title="Previous Slide (Left Arrow)"></div>
+    <div id="tap-next" class="absolute inset-y-16 right-0 w-[70%] z-20 cursor-pointer" title="Next Slide (Right Arrow)"></div>
+
+    <!-- Dynamic Slide Content Area -->
+    <main id="slide-stage" class="relative z-10 flex-1 overflow-y-auto story-scroll px-5 pt-1 pb-4 flex flex-col justify-between">
+      <!-- Slide HTML injected dynamically -->
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <footer id="story-footer" class="relative z-30 px-4 py-3 bg-gradient-to-t from-black/75 via-black/35 to-transparent flex items-center justify-between gap-2">
+      <button id="nav-prev" class="px-3.5 py-2 rounded-2xl bg-white/10 hover:bg-white/20 active:scale-95 text-xs font-semibold flex items-center gap-1.5 transition disabled:opacity-30">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        <span>Prev</span>
+      </button>
+
+      <!-- Slide Dots Indicator -->
+      <div id="footer-dots" class="flex items-center gap-1.5">
+        <!-- Populated by JS -->
+      </div>
+
+      <button id="nav-next" class="px-4 py-2 rounded-2xl bg-white text-black hover:bg-white/90 active:scale-95 text-xs font-bold flex items-center gap-1.5 shadow-lg transition">
+        <span id="nav-next-label">Next</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </footer>
+
+    <!-- Toast Notification Banner -->
+    <div id="toast" class="pointer-events-none fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-white text-black text-xs font-bold shadow-2xl opacity-0 transition-all duration-300 translate-y-2">
+      Copied to clipboard!
+    </div>
+
+    <!-- Edit / Customize Drawer Modal -->
+    <div id="customize-drawer" class="hidden absolute inset-0 z-40 bg-black/85 backdrop-blur-md flex flex-col justify-end">
+      <div class="bg-[#13131d] border-t border-white/15 rounded-t-3xl p-5 max-h-[84%] flex flex-col">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h3 class="font-display text-lg font-extrabold text-white">Customize Your Wrapped</h3>
+            <p class="text-xs text-white/60">Tweak the display handle, current slide headline, or roast copy before sharing.</p>
+          </div>
+          <button id="close-drawer" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
+            ✕
+          </button>
+        </div>
+
+        <div class="space-y-3 overflow-y-auto story-scroll pr-1 flex-1">
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-white/60 mb-1">Last.fm Username / Title</label>
+            <input id="edit-username" type="text" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/15 text-sm text-white focus:outline-none focus:border-pink-400" />
+          </div>
+
+          <div>
+            <label id="edit-slide-title-label" class="block text-[11px] font-semibold uppercase tracking-wider text-white/60 mb-1">Current Slide Headline</label>
+            <input id="edit-headline" type="text" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/15 text-sm text-white focus:outline-none focus:border-pink-400" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-white/60 mb-1">Current Slide Roast Subtitle</label>
+            <textarea id="edit-subtitle" rows="3" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/15 text-sm text-white focus:outline-none focus:border-pink-400"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-white/60 mb-1">2027 Prediction (Slide 8)</label>
+            <textarea id="edit-prediction" rows="2" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/15 text-sm text-white focus:outline-none focus:border-pink-400"></textarea>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-4 mt-2 border-t border-white/10">
+          <button id="reset-edits" class="py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white/85 transition">
+            Reset Defaults
+          </button>
+          <button id="save-edits" class="py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-violet-600 hover:opacity-95 text-xs font-bold text-white shadow-lg transition">
+            Apply Changes
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screenshot Clean Mode Exit Pill (shown only when Screenshot View is active) -->
+    <button id="exit-screenshot-btn" class="hidden absolute top-4 right-4 z-50 px-3.5 py-1.5 rounded-full bg-black/80 border border-white/25 text-xs font-bold text-white shadow-xl backdrop-blur-md">
+      ✕ Exit Clean View
+    </button>
+  </div>
+
+  <script>
+    // =========================================================================
+    // VERIFIED 2026 LAST.FM WRAPPED DATA (Jan 1 – Dec 11, 2026, America/New_York)
+    // =========================================================================
+    const DEFAULT_WRAPPED_DATA = {
+      username: "Momat12",
+      dateRange: "Jan 1 – Dec 11, 2026 · America/New_York",
+      archetype: "The High-Volume Soul-to-House Curator",
+      prediction2027: "You’ll discover another ~700 artists, find one new obsession that gets 60+ plays in a single afternoon, and still end up playing Samm Henshaw on repeat.",
+      slides: [
+        {
+          id: 0,
+          tag: "THE BIG PICTURE",
+          headline: "11,214 Plays of Pure Commitment",
+          subtitle: "323 active days out of 345 through Dec 11. You didn’t just listen to music in 2026—you treated your scrobbler like a full-time shift.",
+          stats: {
+            totalScrobbles: 11214,
+            activeDays: 323,
+            possibleDays: 345,
+            avgPerDay: "34.7",
+            medianPerDay: "32.0",
+            streakDays: 64,
+            streakRange: "Apr 10 – Jun 12, 2026",
+            peakDay: "Jun 15, 2026",
+            peakDayPlays: 110,
+            uniqueArtists: "1,451",
+            uniqueTracks: "3,078",
+            uniqueAlbums: "2,417"
+          }
+        },
+        {
+          id: 1,
+          tag: "TOP 10 ARTISTS",
+          headline: "Soulful Loyalty Meets Peak-Hour House",
+          subtitle: "Samm Henshaw and Olivia Dean ruled the throne, while John Summit, ANOTR, and it’s murph kept the pulse moving.",
+          artists: [
+            { rank: 1, name: "Samm Henshaw", plays: 870, note: "Undisputed #1" },
+            { rank: 2, name: "Olivia Dean", plays: 706, note: "2026 New Discovery" },
+            { rank: 3, name: "John Summit", plays: 201, note: "Club Anchor" },
+            { rank: 4, name: "ANOTR", plays: 159, note: "Groove Staple" },
+            { rank: 5, name: "it's murph", plays: 141, note: "Heavy Repeat" },
+            { rank: 6, name: "Charlie Jeer", plays: 120, note: "Smooth Rotation" },
+            { rank: 7, name: "Collect 200", plays: 110, note: "Fresh Find" },
+            { rank: 8, name: "Almost Monday", plays: 108, note: "Indie Lift" },
+            { rank: 9, name: "LOOPGARDEN", plays: 104, note: "Binge Magnet" },
+            { rank: 10, name: "The Bausa", plays: 102, note: "One-Track Wonder" }
+          ]
+        },
+        {
+          id: 2,
+          tag: "HEAVY ROTATION",
+          headline: "Zero Skips Allowed",
+          subtitle: "When you lock onto a Samm Henshaw record or a groove you love, 'skip' isn't in your vocabulary.",
+          tracks: [
+            { rank: 1, artist: "Samm Henshaw", title: "Don't Give It Up", plays: 42 },
+            { rank: 2, artist: "Samm Henshaw", title: "Sun and Moon", plays: 37 },
+            { rank: 3, artist: "Samm Henshaw", title: "wait forever", plays: 36 },
+            { rank: 4, artist: "Samm Henshaw", title: "closer", plays: 36 },
+            { rank: 5, artist: "The Bausa", title: "Lose Myself", plays: 36 },
+            { rank: 6, artist: "Samm Henshaw", title: "Float", plays: 35 },
+            { rank: 7, artist: "Olivia Dean", title: "So Easy (To Fall In Love)", plays: 32 },
+            { rank: 8, artist: "Calvin Harris", title: "Satisfy", plays: 31 },
+            { rank: 9, artist: "ANOTR", title: "Paradise", plays: 31 },
+            { rank: 10, artist: "Samm Henshaw", title: "Get Back", plays: 31 }
+          ],
+          albums: [
+            {
+              rank: 1,
+              artist: "Samm Henshaw",
+              title: "It Could Be Worse",
+              plays: 358,
+              tracks: [
+                { title: "Don't Give It Up", plays: 42 },
+                { title: "Sun and Moon", plays: 37 },
+                { title: "wait forever", plays: 36 },
+                { title: "closer", plays: 36 },
+                { title: "Float", plays: 35 }
+              ]
+            },
+            {
+              rank: 2,
+              artist: "Olivia Dean",
+              title: "The Art of Loving",
+              plays: 206,
+              tracks: [
+                { title: "So Easy (To Fall In Love)", plays: 32 },
+                { title: "Nice To Each Other", plays: 28 },
+                { title: "Man I Need", plays: 25 },
+                { title: "Lady Lady", plays: 21 }
+              ]
+            },
+            {
+              rank: 3,
+              artist: "Samm Henshaw",
+              title: "Untidy Soul",
+              plays: 164,
+              tracks: [
+                { title: "Grow", plays: 24 },
+                { title: "Chicken Wings", plays: 22 },
+                { title: "Keyon", plays: 19 },
+                { title: "Still Broke", plays: 18 }
+              ]
+            },
+            {
+              rank: 4,
+              artist: "Samm Henshaw",
+              title: "For Someone Somewhere Who Isn't Us",
+              plays: 135,
+              tracks: [
+                { title: "Get Back", plays: 31 },
+                { title: "hair down", plays: 27 },
+                { title: "Mr Introvert", plays: 22 }
+              ]
+            },
+            {
+              rank: 5,
+              artist: "ANOTR",
+              title: "Withness",
+              plays: 122,
+              tracks: [
+                { title: "Paradise", plays: 31 },
+                { title: "Withness", plays: 19 },
+                { title: "24 (Turn It Up)", plays: 16 }
+              ]
+            }
+          ]
+        },
+        {
+          id: 3,
+          tag: "SINGLE-DAY BINGES",
+          headline: "Zero Chill Detected",
+          subtitle: "Normal people play an artist twice a day. You wake up, pick a target, and run a 70-play marathon.",
+          binges: [
+            {
+              date: "Jan 29, 2026",
+              artist: "Samm Henshaw",
+              plays: 73,
+              badge: "PEAK MARATHON",
+              quip: "Nearly 4 hours of straight Samm Henshaw in a single Thursday."
+            },
+            {
+              date: "Dec 8, 2026",
+              artist: "LOOPGARDEN",
+              plays: 68,
+              badge: "65% OF YEARLY TOTAL",
+              quip: "68 out of your 104 total LOOPGARDEN plays happened on this one day."
+            },
+            {
+              date: "Oct 15, 2026",
+              artist: "Olivia Dean",
+              plays: 49,
+              badge: "AUTUMN LOCK-IN",
+              quip: "49 plays in 24 hours—zero hesitation on the repeat button."
+            }
+          ]
+        },
+        {
+          id: 4,
+          tag: "LISTENING CLOCK",
+          headline: "Noon Boss, Late-Night Lurker",
+          subtitle: "Your biggest hour is 12:00 PM sharp, yet 1,391 scrobbles still happened between midnight and 5:00 AM. Sleep is optional; track IDs are not.",
+          peakHour: "12:00 PM",
+          peakHourPlays: 777,
+          dayparts: [
+            { label: "Afternoon", window: "12pm–5:59pm", plays: 3914, pct: 34.9, color: "from-cyan-400 to-blue-500" },
+            { label: "Evening", window: "6pm–11:59pm", plays: 3761, pct: 33.5, color: "from-violet-400 to-fuchsia-500" },
+            { label: "Morning", window: "5am–11:59am", plays: 2148, pct: 19.2, color: "from-amber-300 to-orange-500" },
+            { label: "Late Night", window: "12am–4:59am", plays: 1391, pct: 12.4, color: "from-pink-500 to-rose-600" }
+          ]
+        },
+        {
+          id: 5,
+          tag: "YOUR 24-HOUR SOUNDTRACK",
+          headline: "24-Hour Listening Clock",
+          subtitle: "Samm owns 14 hours, Olivia owns 7, and ANOTR takes the 2:00 AM house shift. Tap any hour bar below to inspect.",
+          hours: [
+            { h: 0, short: "12a", label: "12:00 AM", tag: "Midnight Cooldown", total: 532, artist: "Samm Henshaw", artistPlays: 44, runnerUp: "Olivia Dean (25)", topTrack: "Olivia Dean — So Easy (To Fall In Love) (5)" },
+            { h: 1, short: "1a", label: "1:00 AM", tag: "After-Hours Soul", total: 400, artist: "Samm Henshaw", artistPlays: 43, runnerUp: "Olivia Dean (16)", topTrack: "Samm Henshaw — hair down (5)" },
+            { h: 2, short: "2a", label: "2:00 AM", tag: "Late Night House Pivot", total: 230, artist: "ANOTR", artistPlays: 13, runnerUp: "Samm Henshaw (12)", topTrack: "ANOTR — Paradise (9)" },
+            { h: 3, short: "3a", label: "3:00 AM", tag: "3 AM Insomniac Club", total: 164, artist: "Olivia Dean", artistPlays: 12, runnerUp: "ANOTR (9)", topTrack: "ANOTR — Paradise (5)" },
+            { h: 4, short: "4a", label: "4:00 AM", tag: "Pre-Dawn Wind Down", total: 65, artist: "Samm Henshaw", artistPlays: 12, runnerUp: "Couch (5)", topTrack: "Samm Henshaw — closer (2)" },
+            { h: 5, short: "5a", label: "5:00 AM", tag: "Sleep Zone", total: 7, artist: "ANOTR", artistPlays: 1, runnerUp: "Dabinski (1)", topTrack: "ANOTR — Withness (1)" },
+            { h: 6, short: "6a", label: "6:00 AM", tag: "Quietest Hour (5 Plays)", total: 5, artist: "Angelo Ferreri", artistPlays: 1, runnerUp: "Dale Mak (1)", topTrack: "Angelo Ferreri — Take - Radio Edit (1)" },
+            { h: 7, short: "7a", label: "7:00 AM", tag: "72% Samm Shift", total: 129, artist: "Samm Henshaw", artistPlays: 93, runnerUp: "Olivia Dean (9)", topTrack: "Samm Henshaw — Mr Introvert (6)" },
+            { h: 8, short: "8a", label: "8:00 AM", tag: "Morning Commute Lock-In", total: 237, artist: "Samm Henshaw", artistPlays: 58, runnerUp: "Olivia Dean (9)", topTrack: "Samm Henshaw — Get Back (13)" },
+            { h: 9, short: "9a", label: "9:00 AM", tag: "Morning Warm-Up", total: 441, artist: "Samm Henshaw", artistPlays: 32, runnerUp: "Olivia Dean (15)", topTrack: "Juno (DE) — Que Rico (4)" },
+            { h: 10, short: "10a", label: "10:00 AM", tag: "Mid-Morning Flow", total: 660, artist: "Samm Henshaw", artistPlays: 44, runnerUp: "Couch (23)", topTrack: "Fka Mash — In The Crowd (4)" },
+            { h: 11, short: "11a", label: "11:00 AM", tag: "Pre-Lunch Surge", total: 669, artist: "Samm Henshaw", artistPlays: 61, runnerUp: "Will Linley (19)", topTrack: "half•alive — The Wolf (4)" },
+            { h: 12, short: "12p", label: "12:00 PM", tag: "Twin Peak Hour", total: 777, artist: "Olivia Dean", artistPlays: 65, runnerUp: "Samm Henshaw (43)", topTrack: "lews — Survive (5)" },
+            { h: 13, short: "1p", label: "1:00 PM", tag: "Afternoon Olivia Reign", total: 620, artist: "Olivia Dean", artistPlays: 37, runnerUp: "Samm Henshaw (36)", topTrack: "Imad — Around 9 (5)" },
+            { h: 14, short: "2p", label: "2:00 PM", tag: "Afternoon Groove", total: 619, artist: "Olivia Dean", artistPlays: 71, runnerUp: "Samm Henshaw (24)", topTrack: "Mattale — This High (4)" },
+            { h: 15, short: "3p", label: "3:00 PM", tag: "Peak Olivia Hour", total: 620, artist: "Olivia Dean", artistPlays: 80, runnerUp: "Samm Henshaw (36)", topTrack: "Calamar Crew — Rise (5)" },
+            { h: 16, short: "4p", label: "4:00 PM", tag: "Samm Reclaims the Desk", total: 637, artist: "Samm Henshaw", artistPlays: 40, runnerUp: "Olivia Dean (33)", topTrack: "Samm Henshaw — closer (4)" },
+            { h: 17, short: "5p", label: "5:00 PM", tag: "Golden Hour Soul", total: 641, artist: "Samm Henshaw", artistPlays: 50, runnerUp: "Olivia Dean (34)", topTrack: "Samm Henshaw — Sun and Moon (6)" },
+            { h: 18, short: "6p", label: "6:00 PM", tag: "Evening Ramp-Up", total: 727, artist: "Samm Henshaw", artistPlays: 41, runnerUp: "Olivia Dean (27)", topTrack: "The Rions — Scary Movies (4)" },
+            { h: 19, short: "7p", label: "7:00 PM", tag: "Twin Peak Hour", total: 777, artist: "Samm Henshaw", artistPlays: 72, runnerUp: "Olivia Dean (39)", topTrack: "The Bausa — Lose Myself (5)" },
+            { h: 20, short: "8p", label: "8:00 PM", tag: "Prime-Time Rotation", total: 632, artist: "Samm Henshaw", artistPlays: 44, runnerUp: "Olivia Dean (30)", topTrack: "HOTLAP — Waitin' (6)" },
+            { h: 21, short: "9p", label: "9:00 PM", tag: "Night Shift Transition", total: 456, artist: "Olivia Dean", artistPlays: 22, runnerUp: "Samm Henshaw (17)", topTrack: "Small Town Kid — Daylight (4)" },
+            { h: 22, short: "10p", label: "10:00 PM", tag: "Summit/GRiZ & Olivia Peak", total: 544, artist: "Olivia Dean", artistPlays: 90, runnerUp: "Samm Henshaw (20)", topTrack: "John Summit — DON'T BELIEVE IT - GRiZ Remix (5)" },
+            { h: 23, short: "11p", label: "11:00 PM", tag: "Late-Evening Closeout", total: 625, artist: "Samm Henshaw", artistPlays: 45, runnerUp: "Olivia Dean (40)", topTrack: "Djomood — The More I Need (4)" }
+          ]
+        },
+        {
+          id: 6,
+          tag: "NEW DISCOVERIES",
+          headline: "706 Fresh Names",
+          subtitle: "48.7% of the 1,451 artists you played in 2026 were brand-new to your Last.fm history—led by Olivia Dean turning a 'new discovery' badge into 706 plays.",
+          newCount: 706,
+          newPct: "48.7%",
+          discoveries: [
+            { rank: 1, name: "Olivia Dean", plays: 706, share: "Straight to #2 Overall" },
+            { rank: 2, name: "Collect 200", plays: 110, share: "Instant Staple" },
+            { rank: 3, name: "LOOPGARDEN", plays: 104, share: "Dec 8 Obsession" },
+            { rank: 4, name: "The Bausa", plays: 102, share: "36x 'Lose Myself'" },
+            { rank: 5, name: "Ajna", plays: 60, share: "Afro/House Dig" }
+          ]
+        },
+        {
+          id: 7,
+          tag: "MONTH-BY-MONTH & RECEIPT",
+          headline: "2026 Listener Archetype",
+          subtitle: "From January’s Samm Henshaw warm-up to June’s ANOTR peak and October’s 1,361-play John Summit/GRiZ surge.",
+          months: [
+            { m: "Jan", plays: 927, artist: "Samm Henshaw", track: "Get Back", trackPlays: 21 },
+            { m: "Feb", plays: 939, artist: "J. Worra", track: "some ppl fall (David Penn Remix)", trackPlays: 13 },
+            { m: "Mar", plays: 1020, artist: "Bausa", track: "Magnetic", trackPlays: 15 },
+            { m: "Apr", plays: 882, artist: "Ontonic", track: "Universe", trackPlays: 19 },
+            { m: "May", plays: 762, artist: "Calvin Harris", track: "Satisfy", trackPlays: 21 },
+            { m: "Jun", plays: 1157, artist: "ANOTR", track: "Paradise", trackPlays: 26 },
+            { m: "Jul", plays: 733, artist: "lews", track: "Survive", trackPlays: 12 },
+            { m: "Aug", plays: 1083, artist: "JECKETT", track: "Chemical High", trackPlays: 21 },
+            { m: "Sep", plays: 751, artist: "Monkey Safari", track: "Confused", trackPlays: 15 },
+            { m: "Oct", plays: 1361, artist: "John Summit", track: "DON'T BELIEVE IT - GRiZ Remix", trackPlays: 17 },
+            { m: "Nov", plays: 1045, artist: "auguxt", track: "Can't Define", trackPlays: 14 },
+            { m: "Dec*", plays: 554, artist: "Rafael", track: "Go Loco", trackPlays: 9, note: "Through Dec 11" }
+          ]
+        }
+      ]
+    };
+
+    // Clone working state
+    let appData = JSON.parse(JSON.stringify(DEFAULT_WRAPPED_DATA));
+
+    // Story Playback State
+    let currentSlide = 0;
+    const totalSlides = appData.slides.length;
+    let isPaused = false;
+    let isHolding = false;
+    let slideDurationMs = 9500;
+    let slideElapsedMs = 0;
+    let lastTickTime = performance.now();
+    let activeTabSlide3 = "tracks"; // "tracks" or "albums"
+    let selectedAlbumIdx = null;
+    let selectedHourIdx = 12; // Default highlight 12:00 PM (Twin Peak Hour: 777 plays)
+    let selectedMonthIdx = 9; // Default highlight October (peak month: 1,361)
+    let screenshotCleanMode = false;
+
+    // Tone.js Sound Engine (Zero external URLs)
+    let soundEnabled = false;
+    let synth = null;
+    let chordLoop = null;
+
+    const SLIDE_CHORDS = [
+      ["C4", "E4", "G4", "B4"],
+      ["D4", "F4", "A4", "C5"],
+      ["F4", "A4", "C5", "E5"],
+      ["E4", "G4", "B4", "D5"],
+      ["A3", "C4", "E4", "G4"],
+      ["B3", "D#4", "F#4", "A4"],
+      ["G3", "B3", "D4", "F#4"],
+      ["C4", "G4", "B4", "E5"]
+    ];
+
+    async function initAudio() {
+      if (synth) return;
+      await Tone.start();
+      synth = new Tone.PolySynth(Tone.Synth, {
+        oscillator: { type: "triangle" },
+        envelope: { attack: 0.03, decay: 0.25, sustain: 0.15, release: 0.8 },
+        volume: -14
+      }).toDestination();
+    }
+
+    function playSlideChime(slideIndex) {
+      if (!soundEnabled || !synth) return;
+      try {
+        const chord = SLIDE_CHORDS[slideIndex % SLIDE_CHORDS.length];
+        const now = Tone.now();
+        synth.triggerAttackRelease(chord[0], "16n", now);
+        synth.triggerAttackRelease(chord[1], "16n", now + 0.05);
+        synth.triggerAttackRelease(chord[2], "8n", now + 0.10);
+      } catch (e) {
+        // Ignore audio scheduling overlaps
+      }
+    }
+
+    function playTapTick() {
+      if (!soundEnabled || !synth) return;
+      try {
+        synth.triggerAttackRelease("G5", "32n", Tone.now(), 0.25);
+      } catch (e) {}
+    }
+
+    // DOM References
+    const storyShell = document.getElementById("story-shell");
+    const progressContainer = document.getElementById("progress-container");
+    const slideStage = document.getElementById("slide-stage");
+    const hudUsername = document.getElementById("hud-username");
+    const hudSlideLabel = document.getElementById("hud-slide-label");
+    const footerDots = document.getElementById("footer-dots");
+    const navPrev = document.getElementById("nav-prev");
+    const navNext = document.getElementById("nav-next");
+    const navNextLabel = document.getElementById("nav-next-label");
+    const btnPause = document.getElementById("btn-pause");
+    const iconPause = document.getElementById("icon-pause");
+    const iconPlay = document.getElementById("icon-play");
+    const btnSound = document.getElementById("btn-sound");
+    const iconSoundOff = document.getElementById("icon-sound-off");
+    const iconSoundOn = document.getElementById("icon-sound-on");
+    const toastEl = document.getElementById("toast");
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove("opacity-0", "translate-y-2");
+      toastEl.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toastEl.classList.add("opacity-0", "translate-y-2");
+        toastEl.classList.remove("opacity-100", "translate-y-0");
+      }, 2400);
+    }
+
+    // Build Progress Bars & Footer Dots
+    function initChrome() {
+      progressContainer.innerHTML = "";
+      footerDots.innerHTML = "";
+      for (let i = 0; i < totalSlides; i++) {
+        const barWrap = document.createElement("div");
+        barWrap.className = "h-1 rounded-full bg-white/25 overflow-hidden cursor-pointer";
+        barWrap.onclick = () => goToSlide(i);
+        const barFill = document.createElement("div");
+        barFill.id = `prog-fill-${i}`;
+        barFill.className = "h-full bg-white rounded-full w-0";
+        barWrap.appendChild(barFill);
+        progressContainer.appendChild(barWrap);
+
+        const dot = document.createElement("button");
+        dot.id = `dot-${i}`;
+        dot.ariaLabel = `Go to slide ${i + 1}`;
+        dot.className = "h-1.5 rounded-full transition-all duration-300 bg-white/30 w-1.5";
+        dot.onclick = () => goToSlide(i);
+        footerDots.appendChild(dot);
+      }
+    }
+
+    function updateProgressUI() {
+      for (let i = 0; i < totalSlides; i++) {
+        const fill = document.getElementById(`prog-fill-${i}`);
+        const dot = document.getElementById(`dot-${i}`);
+        if (!fill || !dot) continue;
+        if (i < currentSlide) {
+          fill.style.width = "100%";
+        } else if (i === currentSlide) {
+          const pct = Math.min(100, (slideElapsedMs / slideDurationMs) * 100);
+          fill.style.width = `${pct}%`;
+        } else {
+          fill.style.width = "0%";
+        }
+
+        if (i === currentSlide) {
+          dot.className = "h-1.5 rounded-full transition-all duration-300 bg-white w-5";
+        } else {
+          dot.className = "h-1.5 rounded-full transition-all duration-300 bg-white/30 w-1.5";
+        }
+      }
+    }
+
+    // Animated Counter Helper
+    function animateNumbers() {
+      const counters = slideStage.querySelectorAll("[data-count-to]");
+      counters.forEach(el => {
+        const target = parseInt(el.getAttribute("data-count-to"), 10);
+        const suffix = el.getAttribute("data-suffix") || "";
+        const duration = 850;
+        const start = performance.now();
+        function step(now) {
+          const t = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          const current = Math.round(target * eased);
+          el.textContent = current.toLocaleString("en-US") + suffix;
+          if (t < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    // Generate Shareable Plain-Text Summary
+    function buildShareText() {
+      const s0 = appData.slides[0];
+      const s1 = appData.slides[1];
+      const s2 = appData.slides[2];
+      const s3 = appData.slides[3];
+      const s4 = appData.slides[4];
+      const s6 = appData.slides[6];
+      return [
+        `🎧 2026 LAST.FM WRAPPED: THE ROAST EDITION (${appData.username})`,
+        `📅 ${appData.dateRange}`,
+        ``,
+        `🔥 THE NUMBERS`,
+        `• ${s0.stats.totalScrobbles.toLocaleString()} total scrobbles across ${s0.stats.activeDays} active days (${s0.stats.avgPerDay}/day avg)`,
+        `• Longest streak: ${s0.stats.streakDays} days (${s0.stats.streakRange})`,
+        `• Peak day: ${s0.stats.peakDay} (${s0.stats.peakDayPlays} plays) | Twin peak hours: 12:00 PM & 7:00 PM (${s4.peakHourPlays} plays each)`,
+        `• ${s0.stats.uniqueArtists} unique artists (${s6.newCount} brand-new discoveries — ${s6.newPct})`,
+        ``,
+        `🏆 TOP 5 ARTISTS`,
+        `1. ${s1.artists[0].name} (${s1.artists[0].plays})`,
+        `2. ${s1.artists[1].name} (${s1.artists[1].plays})`,
+        `3. ${s1.artists[2].name} (${s1.artists[2].plays})`,
+        `4. ${s1.artists[3].name} (${s1.artists[3].plays})`,
+        `5. ${s1.artists[4].name} (${s1.artists[4].plays})`,
+        ``,
+        `🔁 #1 TRACK & ALBUM`,
+        `• Track: ${s2.tracks[0].artist} — "${s2.tracks[0].title}" (${s2.tracks[0].plays} plays)`,
+        `• Album: ${s2.albums[0].artist} — ${s2.albums[0].title} (${s2.albums[0].plays} plays)`,
+        ``,
+        `⚡ ZERO CHILL BINGE`,
+        `• ${s3.binges[0].artist}: ${s3.binges[0].plays} plays on ${s3.binges[0].date}`,
+        ``,
+        `🧬 ARCHETYPE: ${appData.archetype}`
+      ].join("\n");
+    }
+
+    // Clipboard copy with iframe-safe fallback
+    function copyTextToClipboard(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast("Wrapped receipt copied to clipboard!");
+      } catch (err) {
+        showToast("Could not copy automatically.");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Render Current Slide
+    function renderSlide() {
+      const slide = appData.slides[currentSlide];
+
+      // Update background theme class
+      storyShell.className = storyShell.className.replace(/bg-slide-\d+/g, "").trim() + ` bg-slide-${currentSlide}`;
+      hudUsername.textContent = appData.username;
+      hudSlideLabel.textContent = `${currentSlide + 1} / ${totalSlides} · ${slide.tag}`;
+
+      navPrev.disabled = currentSlide === 0;
+      navNextLabel.textContent = currentSlide === totalSlides - 1 ? "Restart" : "Next";
+
+      let html = "";
+
+      // Common Slide Header
+      const headerBlock = `
+        <div class="mb-3 animate-kinetic">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/12 border border-white/15 text-[10px] font-bold tracking-widest uppercase text-white/90 mb-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>${slide.tag}</span>
+          </div>
+          <h1 class="font-display text-[26px] sm:text-[28px] leading-[1.08] font-extrabold tracking-tight text-white mb-2">
+            ${slide.headline}
+          </h1>
+          <p class="text-[13px] leading-snug text-white/80 font-normal">
+            “${slide.subtitle}”
+          </p>
+        </div>
+      `;
+
+      // SLIDE 1: THE BIG PICTURE
+      if (currentSlide === 0) {
+        const st = slide.stats;
+        html = `
+          ${headerBlock}
+          <div class="space-y-2.5 my-auto">
+            <!-- Hero Total Scrobbles Card -->
+            <div class="animate-stagger-1 p-4 rounded-3xl bg-white/12 backdrop-blur-md border border-white/20 shadow-xl">
+              <div class="flex items-baseline justify-between">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-pink-300">Total 2026 Scrobbles</span>
+                <span class="text-[11px] font-mono-code text-white/70">${st.activeDays}/${st.possibleDays} days</span>
+              </div>
+              <div class="font-display text-5xl font-extrabold tracking-tight text-white my-1" data-count-to="${st.totalScrobbles}">
+                ${st.totalScrobbles.toLocaleString()}
+              </div>
+              <div class="flex items-center gap-2 text-xs text-white/80">
+                <span class="px-2 py-0.5 rounded-lg bg-black/30 font-mono-code">Avg ${st.avgPerDay}/day</span>
+                <span class="px-2 py-0.5 rounded-lg bg-black/30 font-mono-code">Median ${st.medianPerDay}</span>
+              </div>
+            </div>
+
+            <!-- Streak + Peak Day Row -->
+            <div class="grid grid-cols-2 gap-2.5 animate-stagger-2">
+              <div class="p-3.5 rounded-3xl bg-white/10 backdrop-blur-md border border-white/15">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-amber-300 mb-1">Longest Streak</div>
+                <div class="font-display text-3xl font-extrabold text-white" data-count-to="${st.streakDays}" data-suffix="d">${st.streakDays}d</div>
+                <div class="text-[11px] text-white/70 mt-1 leading-tight">${st.streakRange}</div>
+              </div>
+              <div class="p-3.5 rounded-3xl bg-white/10 backdrop-blur-md border border-white/15">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-cyan-300 mb-1">Peak Single Day</div>
+                <div class="font-display text-3xl font-extrabold text-white" data-count-to="${st.peakDayPlays}">${st.peakDayPlays}</div>
+                <div class="text-[11px] text-white/70 mt-1 leading-tight">plays on ${st.peakDay}</div>
+              </div>
+            </div>
+
+            <!-- Catalog Breadth -->
+            <div class="animate-stagger-3 p-3.5 rounded-3xl bg-black/35 border border-white/12">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-white/60 mb-2">Catalog Breadth</div>
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="p-2 rounded-2xl bg-white/8">
+                  <div class="font-display text-lg font-extrabold text-white">${st.uniqueArtists}</div>
+                  <div class="text-[10px] text-white/65">Artists</div>
+                </div>
+                <div class="p-2 rounded-2xl bg-white/8">
+                  <div class="font-display text-lg font-extrabold text-white">${st.uniqueTracks}</div>
+                  <div class="text-[10px] text-white/65">Tracks</div>
+                </div>
+                <div class="p-2 rounded-2xl bg-white/8">
+                  <div class="font-display text-lg font-extrabold text-white">${st.uniqueAlbums}</div>
+                  <div class="text-[10px] text-white/65">Albums</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // SLIDE 2: TOP 10 ARTISTS
+      else if (currentSlide === 1) {
+        const maxPlays = slide.artists[0].plays;
+        const rows = slide.artists.map((a, idx) => {
+          const pct = Math.max(14, Math.round((a.plays / maxPlays) * 100));
+          const isTopTwo = idx < 2;
+          return `
+            <div class="p-2 rounded-2xl ${isTopTwo ? 'bg-teal-400/20 border border-teal-300/35' : 'bg-white/8 border border-white/10'}">
+              <div class="flex items-center justify-between text-xs mb-1">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-5 h-5 rounded-lg ${idx === 0 ? 'bg-teal-300 text-black' : 'bg-white/15 text-white'} font-mono-code text-[11px] font-bold flex items-center justify-center shrink-0">${a.rank}</span>
+                  <span class="font-bold text-white truncate">${a.name}</span>
+                  ${isTopTwo ? `<span class="text-[9px] px-1.5 py-0.5 rounded bg-black/35 text-teal-200 font-semibold shrink-0">${a.note}</span>` : ''}
+                </div>
+                <span class="font-mono-code font-bold text-teal-300 shrink-0 ml-2">${a.plays}</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-black/40 overflow-hidden">
+                <div class="h-full rounded-full ${idx === 0 ? 'bg-gradient-to-r from-teal-300 to-emerald-400' : idx === 1 ? 'bg-gradient-to-r from-cyan-300 to-teal-400' : 'bg-white/45'} bar-grow" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        html = `
+          ${headerBlock}
+          <div class="space-y-1.5 animate-stagger-1 my-auto">
+            ${rows}
+          </div>
+        `;
+      }
+
+      // SLIDE 3: HEAVY ROTATION (TRACKS & ALBUMS TOGGLE + ALBUM DRILL-DOWN)
+      else if (currentSlide === 2) {
+        const isTracks = activeTabSlide3 === "tracks";
+        let listHtml = "";
+
+        if (isTracks) {
+          listHtml = slide.tracks.map((t, i) => `
+            <div class="flex items-center justify-between p-2.5 rounded-2xl ${i === 0 ? 'bg-amber-400/20 border border-amber-300/35' : 'bg-white/8 border border-white/10'}">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-5 h-5 rounded-lg ${i === 0 ? 'bg-amber-300 text-black' : 'bg-white/15 text-white'} font-mono-code text-[11px] font-bold flex items-center justify-center shrink-0">${t.rank}</span>
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-white truncate">“${t.title}”</div>
+                  <div class="text-[11px] text-white/65 truncate">${t.artist}</div>
+                </div>
+              </div>
+              <span class="font-mono-code text-xs font-bold text-amber-300 shrink-0 ml-2">${t.plays}x</span>
+            </div>
+          `).join("");
+        } else if (selectedAlbumIdx !== null && slide.albums[selectedAlbumIdx]) {
+          const al = slide.albums[selectedAlbumIdx];
+          listHtml = `
+            <div class="relative z-30 p-3.5 rounded-3xl bg-black/45 border border-amber-300/35 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <button type="button" id="btn-back-albums" class="cursor-pointer px-2.5 py-1 rounded-xl bg-white/15 hover:bg-white/25 text-[11px] font-bold text-white flex items-center gap-1 transition">
+                  <span>← Back to Top 5 Albums</span>
+                </button>
+                <span class="font-mono-code text-xs font-bold text-amber-300">${al.plays} plays</span>
+              </div>
+              <div>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-amber-300">#${al.rank} Album Breakdown</div>
+                <div class="font-display text-base font-extrabold text-white leading-tight">${al.title}</div>
+                <div class="text-xs text-white/70">${al.artist}</div>
+              </div>
+              <div class="space-y-1.5 pt-1 border-t border-white/10">
+                ${al.tracks.map((tr, ti) => `
+                  <div class="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-white/8 text-xs">
+                    <span class="text-white/90 truncate pr-2">${ti + 1}. “${tr.title}”</span>
+                    <span class="font-mono-code font-bold text-amber-300 shrink-0">${tr.plays}x</span>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          `;
+        } else {
+          listHtml = slide.albums.map((al, i) => `
+            <button type="button" data-album-idx="${i}" class="album-row-btn relative z-30 w-full text-left cursor-pointer p-3 rounded-2xl ${i === 0 ? 'bg-amber-400/20 border border-amber-300/35 hover:bg-amber-400/25' : 'bg-white/10 border border-white/12 hover:bg-white/16'} transition">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-6 h-6 rounded-xl ${i === 0 ? 'bg-amber-300 text-black' : 'bg-white/15 text-white'} font-mono-code text-xs font-bold flex items-center justify-center shrink-0">${al.rank}</span>
+                  <div class="min-w-0">
+                    <div class="text-xs font-bold text-white truncate">${al.title}</div>
+                    <div class="text-[11px] text-white/70 truncate">${al.artist} · <span class="text-amber-200/90">Tap for tracks</span></div>
+                  </div>
+                </div>
+                <span class="font-mono-code text-xs font-bold text-amber-300 shrink-0">${al.plays} plays</span>
+              </div>
+            </button>
+          `).join("");
+        }
+
+        html = `
+          ${headerBlock}
+          <!-- Interactive Pill Switcher (z-30 above tap zones) -->
+          <div class="relative z-30 grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-black/40 border border-white/15 mb-2.5 animate-stagger-1">
+            <button type="button" data-tab="tracks" class="slide3-tab cursor-pointer py-1.5 rounded-xl text-xs font-bold transition ${isTracks ? 'bg-white text-black shadow' : 'text-white/75 hover:text-white'}">
+              Top 10 Tracks
+            </button>
+            <button type="button" data-tab="albums" class="slide3-tab cursor-pointer py-1.5 rounded-xl text-xs font-bold transition ${!isTracks ? 'bg-white text-black shadow' : 'text-white/75 hover:text-white'}">
+              Top 5 Albums
+            </button>
+          </div>
+          <div class="relative z-30 space-y-1.5 animate-stagger-2 my-auto">
+            ${listHtml}
+          </div>
+        `;
+      }
+
+      // SLIDE 4: SINGLE-DAY BINGES
+      else if (currentSlide === 3) {
+        const bingeCards = slide.binges.map((b, idx) => `
+          <div class="animate-stagger-${idx + 1} p-4 rounded-3xl bg-white/12 backdrop-blur-md border border-white/20 relative overflow-hidden">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-[10px] font-mono-code font-bold px-2 py-0.5 rounded-full bg-rose-500/30 border border-rose-300/30 text-rose-200">
+                ${b.date}
+              </span>
+              <span class="text-[10px] font-bold tracking-wider uppercase text-amber-300">
+                ${b.badge}
+              </span>
+            </div>
+            <div class="flex items-baseline justify-between gap-2 my-1">
+              <h2 class="font-display text-xl font-extrabold text-white truncate">${b.artist}</h2>
+              <div class="shrink-0 text-right">
+                <span class="font-display text-3xl font-extrabold text-amber-300" data-count-to="${b.plays}">${b.plays}</span>
+                <span class="text-[11px] font-semibold text-white/75 ml-0.5">plays</span>
+              </div>
+            </div>
+            <p class="text-xs text-white/75 leading-snug">${b.quip}</p>
+          </div>
+        `).join("");
+
+        html = `
+          ${headerBlock}
+          <div class="space-y-3 my-auto">
+            ${bingeCards}
+          </div>
+        `;
+      }
+
+      // SLIDE 5: LISTENING CLOCK
+      else if (currentSlide === 4) {
+        const bars = slide.dayparts.map((dp, idx) => `
+          <div class="animate-stagger-${Math.min(4, idx + 1)} p-3 rounded-2xl bg-white/10 border border-white/12">
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <div>
+                <span class="font-bold text-white">${dp.label}</span>
+                <span class="text-[11px] text-white/60 ml-1.5">${dp.window}</span>
+              </div>
+              <div class="font-mono-code font-bold text-white">
+                ${dp.plays.toLocaleString()} <span class="text-white/65 font-normal">(${dp.pct}%)</span>
+              </div>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-black/45 overflow-hidden">
+              <div class="h-full rounded-full bg-gradient-to-r ${dp.color} bar-grow" style="width: ${dp.pct * 2.5}%"></div>
+            </div>
+          </div>
+        `).join("");
+
+        html = `
+          ${headerBlock}
+          <div class="space-y-2.5 my-auto">
+            <!-- Peak Hour Callout -->
+            <div class="animate-stagger-1 p-4 rounded-3xl bg-gradient-to-r from-blue-500/25 to-purple-500/25 border border-white/20 flex items-center justify-between">
+              <div>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-cyan-300">Single Biggest Hour</div>
+                <div class="font-display text-3xl font-extrabold text-white mt-0.5">${slide.peakHour}</div>
+                <div class="text-[11px] text-white/70">Lunchtime soundtrack champion</div>
+              </div>
+              <div class="text-right">
+                <div class="font-display text-3xl font-extrabold text-cyan-300" data-count-to="${slide.peakHourPlays}">${slide.peakHourPlays}</div>
+                <div class="text-[11px] text-white/70">total plays</div>
+              </div>
+            </div>
+
+            ${bars}
+          </div>
+        `;
+      }
+
+      // SLIDE 6: INTERACTIVE 24-HOUR LISTENING CLOCK
+      else if (currentSlide === 5) {
+        const maxHourPlays = Math.max(...slide.hours.map(item => item.total));
+        const activeH = slide.hours[selectedHourIdx];
+
+        const getArtistStyle = (artistName) => {
+          if (artistName === "Samm Henshaw") {
+            return {
+              bar: "bg-[#10B981]",
+              badge: "bg-[#10B981]/25 text-emerald-200 border-[#10B981]/40",
+              text: "text-[#10B981]",
+              hex: "#10B981"
+            };
+          }
+          if (artistName === "Olivia Dean") {
+            return {
+              bar: "bg-[#F43F5E]",
+              badge: "bg-[#F43F5E]/25 text-rose-200 border-[#F43F5E]/40",
+              text: "text-[#F43F5E]",
+              hex: "#F43F5E"
+            };
+          }
+          if (artistName === "ANOTR") {
+            return {
+              bar: "bg-[#3B82F6]",
+              badge: "bg-[#3B82F6]/25 text-blue-200 border-[#3B82F6]/40",
+              text: "text-[#3B82F6]",
+              hex: "#3B82F6"
+            };
+          }
+          return {
+            bar: "bg-[#A855F7]",
+            badge: "bg-[#A855F7]/25 text-purple-200 border-[#A855F7]/40",
+            text: "text-[#A855F7]",
+            hex: "#A855F7"
+          };
+        };
+
+        const activeStyle = getArtistStyle(activeH.artist);
+
+        const quickJumpPills = [
+          { h: 7, label: "7 AM Samm Shift" },
+          { h: 12, label: "12 PM Peak" },
+          { h: 19, label: "7 PM Peak" },
+          { h: 22, label: "10 PM Summit/GRiZ" },
+          { h: 2, label: "2 AM ANOTR" }
+        ].map(pill => {
+          const isCurrent = selectedHourIdx === pill.h;
+          return `
+            <button type="button" data-hour-idx="${pill.h}" class="hour-select-btn cursor-pointer px-2 py-1 rounded-full text-[10px] font-bold transition border ${isCurrent ? 'bg-white text-black border-white shadow' : 'bg-white/10 text-white/80 border-white/15 hover:bg-white/20'}">
+              ${pill.label}
+            </button>
+          `;
+        }).join("");
+
+        const hourBarsHtml = slide.hours.map((item, idx) => {
+          const hPct = Math.max(8, Math.round((item.total / maxHourPlays) * 100));
+          const isSelected = idx === selectedHourIdx;
+          const st = getArtistStyle(item.artist);
+          const showTick = idx % 3 === 0 || isSelected;
+          return `
+            <button type="button" data-hour-idx="${idx}" aria-label="${item.label}: ${item.total} plays, #1 ${item.artist}" class="hour-select-btn cursor-pointer flex flex-col items-center justify-end h-24 group focus:outline-none">
+              <div class="w-full rounded-t-[3px] transition-all duration-200 ${st.bar} ${isSelected ? 'ring-2 ring-white scale-x-110 opacity-100 shadow-[0_0_12px_rgba(255,255,255,0.75)]' : 'opacity-75 group-hover:opacity-100'}" style="height: ${hPct}%"></div>
+              <span class="text-[8px] font-mono-code mt-1 leading-none ${isSelected ? 'text-white font-extrabold' : showTick ? 'text-white/60' : 'text-transparent'}">${item.short}</span>
+            </button>
+          `;
+        }).join("");
+
+        html = `
+          ${headerBlock}
+          <div class="relative z-30 space-y-2 my-auto animate-stagger-1">
+            <!-- Color Legend -->
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 px-2.5 py-1.5 rounded-2xl bg-black/35 border border-white/10 text-[10px] font-semibold">
+              <span class="flex items-center gap-1 text-white/90"><span class="w-2 h-2 rounded-full bg-[#10B981]"></span>Samm (14h)</span>
+              <span class="flex items-center gap-1 text-white/90"><span class="w-2 h-2 rounded-full bg-[#F43F5E]"></span>Olivia (7h)</span>
+              <span class="flex items-center gap-1 text-white/90"><span class="w-2 h-2 rounded-full bg-[#3B82F6]"></span>ANOTR (2h)</span>
+              <span class="flex items-center gap-1 text-white/90"><span class="w-2 h-2 rounded-full bg-[#A855F7]"></span>A. Ferreri (1h)</span>
+            </div>
+
+            <!-- 24-Hour Interactive Bar Chart -->
+            <div class="p-2.5 rounded-3xl bg-black/45 border border-white/15">
+              <div class="grid gap-[2px] items-end pt-1" style="grid-template-columns: repeat(24, minmax(0, 1fr));">
+                ${hourBarsHtml}
+              </div>
+            </div>
+
+            <!-- Quick-Jump Pills -->
+            <div class="flex flex-wrap gap-1">
+              ${quickJumpPills}
+            </div>
+
+            <!-- Live Hour Readout Card -->
+            <div class="p-3 rounded-3xl bg-white/12 backdrop-blur-md border border-white/20 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="font-display text-sm sm:text-base font-extrabold text-white truncate">
+                    ${activeH.label} — <span class="text-white/85 font-semibold">${activeH.tag}</span>
+                  </div>
+                </div>
+                <span class="font-mono-code text-xs font-bold px-2 py-0.5 rounded-full bg-black/40 text-white shrink-0">
+                  ${activeH.total.toLocaleString()} plays
+                </span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-1.5 pt-0.5 text-xs">
+                <div class="p-2 rounded-2xl bg-black/35 border border-white/10">
+                  <div class="text-[9px] font-bold uppercase tracking-wider text-white/55">#1 Artist</div>
+                  <div class="font-bold text-white truncate mt-0.5">${activeH.artist}</div>
+                  <div class="font-mono-code text-[11px] font-bold ${activeStyle.text}">${activeH.artistPlays} plays</div>
+                </div>
+                <div class="p-2 rounded-2xl bg-black/35 border border-white/10">
+                  <div class="text-[9px] font-bold uppercase tracking-wider text-white/55">Runner-Up</div>
+                  <div class="font-bold text-white/90 truncate mt-0.5">${activeH.runnerUp}</div>
+                  <div class="text-[10px] text-white/55">in ${activeH.short} ET slot</div>
+                </div>
+              </div>
+
+              <div class="px-2.5 py-1.5 rounded-2xl bg-black/40 border border-white/10 flex items-center justify-between gap-2 text-[11px]">
+                <span class="text-white/60 font-bold uppercase text-[9px] shrink-0">#1 Track</span>
+                <span class="font-semibold text-white truncate">${activeH.topTrack}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // SLIDE 7: NEW DISCOVERIES
+      else if (currentSlide === 6) {
+        const maxNew = slide.discoveries[0].plays;
+        const discRows = slide.discoveries.map((d, i) => {
+          const pct = Math.max(15, Math.round((d.plays / maxNew) * 100));
+          return `
+            <div class="p-3 rounded-2xl ${i === 0 ? 'bg-emerald-400/20 border border-emerald-300/35' : 'bg-white/10 border border-white/12'}">
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-5 h-5 rounded-lg ${i === 0 ? 'bg-emerald-300 text-black' : 'bg-white/15 text-white'} font-mono-code text-[11px] font-bold flex items-center justify-center shrink-0">${d.rank}</span>
+                  <span class="font-bold text-white truncate">${d.name}</span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-black/30 text-emerald-200 truncate">${d.share}</span>
+                </div>
+                <span class="font-mono-code font-bold text-emerald-300 shrink-0 ml-2">${d.plays}</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-black/40 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-emerald-300 to-teal-400 bar-grow" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        html = `
+          ${headerBlock}
+          <div class="space-y-2.5 my-auto">
+            <div class="grid grid-cols-2 gap-2.5 animate-stagger-1">
+              <div class="p-3.5 rounded-3xl bg-white/12 border border-white/20">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">New Artists</div>
+                <div class="font-display text-3xl font-extrabold text-white mt-0.5" data-count-to="${slide.newCount}">${slide.newCount}</div>
+                <div class="text-[11px] text-white/70">First heard in 2026</div>
+              </div>
+              <div class="p-3.5 rounded-3xl bg-white/12 border border-white/20">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-teal-300">Discovery Rate</div>
+                <div class="font-display text-3xl font-extrabold text-white mt-0.5">${slide.newPct}</div>
+                <div class="text-[11px] text-white/70">Of all 2026 artists</div>
+              </div>
+            </div>
+
+            <div class="space-y-1.5 animate-stagger-2">
+              ${discRows}
+            </div>
+          </div>
+        `;
+      }
+
+      // SLIDE 8: MONTH-BY-MONTH ARC & SHAREABLE RECEIPT CARD
+      else if (currentSlide === 7) {
+        const maxMonthPlays = Math.max(...slide.months.map(m => m.plays));
+        const activeM = slide.months[selectedMonthIdx];
+
+        const monthBarsHtml = slide.months.map((m, idx) => {
+          const hPct = Math.max(22, Math.round((m.plays / maxMonthPlays) * 100));
+          const isSelected = idx === selectedMonthIdx;
+          return `
+            <button data-month-idx="${idx}" class="month-bar-btn relative z-30 flex flex-col items-center justify-end h-20 group focus:outline-none">
+              <div class="w-full rounded-t-md transition-all duration-300 ${isSelected ? 'bg-gradient-to-t from-pink-500 to-amber-300 shadow-[0_0_12px_rgba(244,114,182,0.8)]' : 'bg-white/25 group-hover:bg-white/45'}" style="height: ${hPct}%"></div>
+              <span class="text-[9px] font-mono-code mt-1 ${isSelected ? 'text-amber-300 font-bold' : 'text-white/60'}">${m.m}</span>
+            </button>
+          `;
+        }).join("");
+
+        html = `
+          <div class="space-y-2.5 animate-kinetic">
+            <!-- Archetype Badge -->
+            <div class="p-3 rounded-3xl bg-gradient-to-r from-pink-500/30 via-fuchsia-500/25 to-cyan-500/30 border border-white/25">
+              <div class="text-[10px] font-bold uppercase tracking-widest text-pink-200">2026 Listener Archetype</div>
+              <div class="font-display text-lg sm:text-xl font-extrabold text-white leading-tight mt-0.5">
+                ${appData.archetype}
+              </div>
+            </div>
+
+            <!-- Interactive 12-Month Sparkline Selector -->
+            <div class="relative z-30 p-3 rounded-3xl bg-black/40 border border-white/15">
+              <div class="flex items-center justify-between text-[10px] text-white/65 mb-1.5">
+                <span class="font-bold uppercase tracking-wider">2026 Monthly Arc (Tap a month)</span>
+                <span class="font-mono-code text-amber-300 font-bold">${activeM.m}: ${activeM.plays.toLocaleString()} plays</span>
+              </div>
+              <div class="grid grid-cols-12 gap-1 items-end pt-1">
+                ${monthBarsHtml}
+              </div>
+              <div class="mt-2 pt-2 border-t border-white/10 flex items-center justify-between text-[11px]">
+                <span class="text-white/85 truncate pr-2">
+                  <strong class="text-pink-300">#1 Track:</strong> ${activeM.artist} – “${activeM.track}”
+                </span>
+                <span class="font-mono-code font-bold text-white shrink-0">${activeM.trackPlays}x</span>
+              </div>
+            </div>
+
+            <!-- Shareable Thermal Receipt Card -->
+            <div class="receipt-paper rounded-xl p-3.5 my-2 font-mono-code text-[11px]">
+              <div class="text-center border-b border-dashed border-black/30 pb-2 mb-2">
+                <div class="font-extrabold text-xs tracking-widest uppercase">LAST.FM WRAPPED · 2026</div>
+                <div class="text-[10px] text-black/65">USER: ${appData.username.toUpperCase()} · ROAST EDITION</div>
+              </div>
+
+              <div class="space-y-1 border-b border-dashed border-black/30 pb-2 mb-2">
+                <div class="flex justify-between"><span>TOTAL SCROBBLES</span><span class="font-bold">11,214</span></div>
+                <div class="flex justify-between"><span>ACTIVE DAYS / STREAK</span><span class="font-bold">323d / 64d</span></div>
+                <div class="flex justify-between"><span>#1 ARTIST</span><span class="font-bold">Samm Henshaw (870)</span></div>
+                <div class="flex justify-between"><span>#2 ARTIST (NEW)</span><span class="font-bold">Olivia Dean (706)</span></div>
+                <div class="flex justify-between"><span>#1 TRACK</span><span class="font-bold">Don't Give It Up (42)</span></div>
+                <div class="flex justify-between"><span>PEAK BINGE</span><span class="font-bold">73 plays (Jan 29)</span></div>
+              </div>
+
+              <div class="text-[10px] leading-snug text-black/80">
+                <span class="font-bold">2027 FORECAST:</span> ${appData.prediction2027}
+              </div>
+            </div>
+
+            <!-- Share & Screenshot Action Buttons (z-30 above tap zones) -->
+            <div class="relative z-30 grid grid-cols-2 gap-2 pt-1">
+              <button id="btn-copy-receipt" class="py-2.5 px-3 rounded-2xl bg-gradient-to-r from-pink-500 to-amber-400 text-black font-bold text-xs flex items-center justify-center gap-1.5 shadow-lg active:scale-95 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                <span>Copy Share Text</span>
+              </button>
+              <button id="btn-screenshot-view" class="py-2.5 px-3 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/20 text-white font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg>
+                <span>Screenshot View</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      slideStage.innerHTML = html;
+      slideStage.scrollTop = 0;
+      animateNumbers();
+      bindSlideSpecificEvents();
+      updateProgressUI();
+    }
+
+    function bindSlideSpecificEvents() {
+      // Slide 3 Tabs
+      document.querySelectorAll(".slide3-tab").forEach(btn => {
+        btn.addEventListener("pointerdown", (e) => e.stopPropagation());
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          playTapTick();
+          activeTabSlide3 = btn.getAttribute("data-tab");
+          selectedAlbumIdx = null;
+          renderSlide();
+        });
+      });
+
+      // Slide 3 Album Rows & Back Button
+      document.querySelectorAll(".album-row-btn").forEach(btn => {
+        btn.addEventListener("pointerdown", (e) => e.stopPropagation());
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          playTapTick();
+          selectedAlbumIdx = parseInt(btn.getAttribute("data-album-idx"), 10);
+          renderSlide();
+        });
+      });
+
+      const backAlbumsBtn = document.getElementById("btn-back-albums");
+      if (backAlbumsBtn) {
+        backAlbumsBtn.addEventListener("pointerdown", (e) => e.stopPropagation());
+        backAlbumsBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          playTapTick();
+          selectedAlbumIdx = null;
+          renderSlide();
+        });
+      }
+
+      // Slide 6 Interactive 24-Hour Bars & Quick-Jump Pills
+      document.querySelectorAll(".hour-select-btn").forEach(btn => {
+        btn.addEventListener("pointerdown", (e) => e.stopPropagation());
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          playTapTick();
+          selectedHourIdx = parseInt(btn.getAttribute("data-hour-idx"), 10);
+          renderSlide();
+        });
+      });
+
+      // Slide 8 Month Selector Bars
+      document.querySelectorAll(".month-bar-btn").forEach(btn => {
+        btn.addEventListener("pointerdown", (e) => e.stopPropagation());
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          playTapTick();
+          selectedMonthIdx = parseInt(btn.getAttribute("data-month-idx"), 10);
+          renderSlide();
+        });
+      });
+
+      // Slide 7 Copy Receipt Text
+      const copyBtn = document.getElementById("btn-copy-receipt");
+      if (copyBtn) {
+        copyBtn.addEventListener("pointerdown", (e) => e.stopPropagation());
+        copyBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          playTapTick();
+          copyTextToClipboard(buildShareText());
+        });
+      }
+
+      // Slide 7 Screenshot Clean View Toggle
+      const shotBtn = document.getElementById("btn-screenshot-view");
+      if (shotBtn) {
+        shotBtn.addEventListener("pointerdown", (e) => e.stopPropagation());
+        shotBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          playTapTick();
+          toggleScreenshotMode(true);
+        });
+      }
+    }
+
+    function toggleScreenshotMode(enable) {
+      screenshotCleanMode = enable;
+      const hud = document.getElementById("story-hud");
+      const footer = document.getElementById("story-footer");
+      const exitBtn = document.getElementById("exit-screenshot-btn");
+      if (enable) {
+        isPaused = true;
+        syncPauseIcons();
+        hud.classList.add("hidden");
+        footer.classList.add("hidden");
+        exitBtn.classList.remove("hidden");
+        showToast("Clean view ready — take a screenshot!");
+      } else {
+        hud.classList.remove("hidden");
+        footer.classList.remove("hidden");
+        exitBtn.classList.add("hidden");
+      }
+    }
+
+    document.getElementById("exit-screenshot-btn").addEventListener("click", () => {
+      toggleScreenshotMode(false);
+    });
+
+    // Slide Navigation
+    function goToSlide(index) {
+      if (index < 0) index = 0;
+      if (index >= totalSlides) index = 0;
+      currentSlide = index;
+      slideElapsedMs = 0;
+      playSlideChime(currentSlide);
+      renderSlide();
+    }
+
+    function nextSlide() {
+      goToSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+      if (slideElapsedMs > 1800 && currentSlide > 0) {
+        // Restart current slide if partway through, or go back on quick tap
+        slideElapsedMs = 0;
+        updateProgressUI();
+      } else {
+        goToSlide(Math.max(0, currentSlide - 1));
+      }
+    }
+
+    // Pause / Play Controls
+    function syncPauseIcons() {
+      if (isPaused || isHolding) {
+        iconPause.classList.add("hidden");
+        iconPlay.classList.remove("hidden");
+      } else {
+        iconPause.classList.remove("hidden");
+        iconPlay.classList.add("hidden");
+      }
+    }
+
+    btnPause.addEventListener("click", (e) => {
+      e.stopPropagation();
+      isPaused = !isPaused;
+      syncPauseIcons();
+      showToast(isPaused ? "Auto-advance paused" : "Auto-advance resumed");
+    });
+
+    btnSound.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      soundEnabled = !soundEnabled;
+      if (soundEnabled) {
+        await initAudio();
+        iconSoundOff.classList.add("hidden");
+        iconSoundOn.classList.remove("hidden");
+        playSlideChime(currentSlide);
+        showToast("Synth sound effects ON");
+      } else {
+        iconSoundOff.classList.remove("hidden");
+        iconSoundOn.classList.add("hidden");
+        showToast("Sound muted");
+      }
+    });
+
+    // Tap & Press-and-Hold Handling
+    let pressStartTime = 0;
+    function handlePressStart(e) {
+      if (e.target.closest("button, a, input, textarea")) return;
+      pressStartTime = performance.now();
+      isHolding = true;
+      syncPauseIcons();
+    }
+
+    function handlePressEnd(e, direction) {
+      if (e.target.closest("button, a, input, textarea")) return;
+      const heldMs = performance.now() - pressStartTime;
+      isHolding = false;
+      syncPauseIcons();
+      // Only navigate if it was a quick tap (< 260ms), not a long press-and-hold
+      if (heldMs < 260) {
+        if (direction === "prev") prevSlide();
+        if (direction === "next") nextSlide();
+      }
+    }
+
+    const tapPrev = document.getElementById("tap-prev");
+    const tapNext = document.getElementById("tap-next");
+
+    tapPrev.addEventListener("pointerdown", handlePressStart);
+    tapPrev.addEventListener("pointerup", (e) => handlePressEnd(e, "prev"));
+    tapPrev.addEventListener("pointercancel", () => { isHolding = false; syncPauseIcons(); });
+
+    tapNext.addEventListener("pointerdown", handlePressStart);
+    tapNext.addEventListener("pointerup", (e) => handlePressEnd(e, "next"));
+    tapNext.addEventListener("pointercancel", () => { isHolding = false; syncPauseIcons(); });
+
+    navPrev.addEventListener("click", () => goToSlide(Math.max(0, currentSlide - 1)));
+    navNext.addEventListener("click", () => nextSlide());
+
+    // Swipe Left / Right Support for Mobile
+    let touchStartX = 0;
+    let touchStartY = 0;
+    storyShell.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    storyShell.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      const dy = e.changedTouches[0].screenY - touchStartY;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0) nextSlide();
+        else goToSlide(Math.max(0, currentSlide - 1));
+      }
+    }, { passive: true });
+
+    // Keyboard Navigation (Left/Right Arrows + Spacebar)
+    document.addEventListener("keydown", (e) => {
+      if (!document.getElementById("customize-drawer").classList.contains("hidden")) return;
+      if (e.key === "ArrowRight") nextSlide();
+      else if (e.key === "ArrowLeft") goToSlide(Math.max(0, currentSlide - 1));
+      else if (e.key === " ") {
+        e.preventDefault();
+        isPaused = !isPaused;
+        syncPauseIcons();
+      }
+    });
+
+    // Customize / Edit Drawer Logic
+    const customizeDrawer = document.getElementById("customize-drawer");
+    const editUsername = document.getElementById("edit-username");
+    const editHeadline = document.getElementById("edit-headline");
+    const editSubtitle = document.getElementById("edit-subtitle");
+    const editPrediction = document.getElementById("edit-prediction");
+    const editSlideTitleLabel = document.getElementById("edit-slide-title-label");
+
+    document.getElementById("btn-customize").addEventListener("click", (e) => {
+      e.stopPropagation();
+      isPaused = true;
+      syncPauseIcons();
+      const slide = appData.slides[currentSlide];
+      editUsername.value = appData.username;
+      editSlideTitleLabel.textContent = `Slide ${currentSlide + 1} Headline`;
+      editHeadline.value = slide.headline;
+      editSubtitle.value = slide.subtitle;
+      editPrediction.value = appData.prediction2027;
+      customizeDrawer.classList.remove("hidden");
+    });
+
+    document.getElementById("close-drawer").addEventListener("click", () => {
+      customizeDrawer.classList.add("hidden");
+    });
+
+    document.getElementById("save-edits").addEventListener("click", () => {
+      appData.username = editUsername.value.trim() || "Momat12";
+      appData.slides[currentSlide].headline = editHeadline.value.trim() || appData.slides[currentSlide].headline;
+      appData.slides[currentSlide].subtitle = editSubtitle.value.trim() || appData.slides[currentSlide].subtitle;
+      appData.prediction2027 = editPrediction.value.trim() || appData.prediction2027;
+      customizeDrawer.classList.add("hidden");
+      renderSlide();
+      showToast("Customizations applied!");
+    });
+
+    document.getElementById("reset-edits").addEventListener("click", () => {
+      appData = JSON.parse(JSON.stringify(DEFAULT_WRAPPED_DATA));
+      customizeDrawer.classList.add("hidden");
+      renderSlide();
+      showToast("Reset to verified 2026 defaults");
+    });
+
+    // Main RequestAnimationFrame Loop for Auto-Advance Progress
+    function storyLoop(now) {
+      const dt = now - lastTickTime;
+      lastTickTime = now;
+
+      // Stop auto-advancing on the final receipt slide so friends can read & share it
+      const onFinalReceipt = currentSlide === totalSlides - 1;
+      if (!isPaused && !isHolding && !onFinalReceipt && document.getElementById("customize-drawer").classList.contains("hidden")) {
+        slideElapsedMs += dt;
+        if (slideElapsedMs >= slideDurationMs) {
+          nextSlide();
+        } else {
+          updateProgressUI();
+        }
+      } else if (onFinalReceipt) {
+        slideElapsedMs = slideDurationMs;
+        updateProgressUI();
+      }
+
+      requestAnimationFrame(storyLoop);
+    }
+
+    // Boot Application
+    window.addEventListener("load", () => {
+      initChrome();
+      renderSlide();
+      lastTickTime = performance.now();
+      requestAnimationFrame(storyLoop);
+    });
+  </script>
+</body>
+</html>
