@@ -253,12 +253,8 @@
       </div>
     </div>
 
-    <!-- Tap Zones (Left 30% = Previous, Right 70% = Next; Hold anywhere = Pause) -->
-    <div id="tap-prev" class="absolute inset-y-16 left-0 w-[30%] z-10 cursor-pointer" title="Previous Slide (Left Arrow)"></div>
-    <div id="tap-next" class="absolute inset-y-16 right-0 w-[70%] z-10 cursor-pointer" title="Next Slide (Right Arrow)"></div>
-
-    <!-- Dynamic Slide Content Area (above tap zones, with pointer-events-auto on interactive controls) -->
-    <main id="slide-stage" class="relative z-20 pointer-events-none flex-1 overflow-y-auto story-scroll px-5 pt-1 pb-4 flex flex-col justify-between">
+    <!-- Dynamic Scrollable Slide Content Area -->
+    <main id="slide-stage" style="-webkit-overflow-scrolling: touch; touch-action: pan-y;" class="relative z-20 pointer-events-auto flex-1 min-h-0 overflow-y-auto overscroll-y-contain story-scroll px-5 pt-1 pb-8 flex flex-col">
       <!-- Slide HTML injected dynamically -->
     </main>
 
@@ -730,20 +726,21 @@
     let lastTickTime = performance.now();
 
     // =========================================================================
-    // SLIDE-ADAPTIVE MUSIC ENGINE (2026 Tracks + Distinct Sonic Zones)
+    // SLIDE-ADAPTIVE REAL MUSIC ENGINE (JSONP + CORS-Free <audio> for iOS Safari & GitHub Pages)
     // =========================================================================
     let soundEnabled = false;
     let useRealSongPreviews = true;
+    let useSynthFallback = false; // Off by default so the weird synth never overrides real songs!
     let synth = null;
     let bassSynth = null;
     let slideSeq = null;
-    let sharedAudioEl = null; // Single unlocked HTMLAudioElement reused across slides
+    let sharedAudioEl = null;
     let audioUnlocked = false;
     let previewCache = {};
-    let nowPlayingLabel = "Warm Neo-Soul Rhodes";
+    let nowPlayingLabel = "";
     let audioRequestToken = 0;
 
-    // 10 distinct musical zones (timbres, BPMs, chords & basslines) mapped to your 2026 rotation
+    // 10 distinct musical zones mapped to your 2026 rotation
     const SLIDE_GROOVES = [
       { bpm: 102, zone: "Warm Neo-Soul Rhodes", osc: "sine", bassOsc: "triangle", notes: [["C4","E4","G4","B4"], "G4", ["D4","F4","A4","C5"], "A4", ["E4","G4","B4","D5"], "B4", ["F4","A4","C5","E5"], "G4"], bass: "C2" },
       { bpm: 106, zone: "Velvet R&B Groove", osc: "triangle", bassOsc: "sine", notes: ["F4", ["A4","C5","E5"], "G4", "E4", ["D4","F4","A4"], "C4", "E4", "G4"], bass: "F2" },
@@ -760,10 +757,11 @@
     function getOrCreateSharedAudio() {
       if (!sharedAudioEl) {
         sharedAudioEl = new Audio();
-        sharedAudioEl.crossOrigin = "anonymous";
+        // IMPORTANT: Do NOT set crossOrigin="anonymous" here — Apple mzstatic audio files block CORS preflight!
         sharedAudioEl.preload = "auto";
         sharedAudioEl.loop = true;
-        sharedAudioEl.volume = 0.55;
+        sharedAudioEl.setAttribute("playsinline", "");
+        sharedAudioEl.volume = 0.65;
       }
       return sharedAudioEl;
     }
@@ -772,26 +770,10 @@
       const audio = getOrCreateSharedAudio();
       if (!audioUnlocked) {
         try {
-          // Tiny silent WAV unlock so mobile Safari/Chrome keeps the media element unlocked across slide changes
           audio.src = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
           await audio.play().catch(() => {});
           audio.pause();
           audioUnlocked = true;
-        } catch (e) {}
-      }
-      if (!synth) {
-        try {
-          await Tone.start();
-          synth = new Tone.PolySynth(Tone.Synth, {
-            oscillator: { type: "triangle" },
-            envelope: { attack: 0.02, decay: 0.22, sustain: 0.14, release: 0.55 },
-            volume: -16
-          }).toDestination();
-          bassSynth = new Tone.MonoSynth({
-            oscillator: { type: "sine" },
-            envelope: { attack: 0.01, decay: 0.28, sustain: 0.22, release: 0.4 },
-            volume: -17
-          }).toDestination();
         } catch (e) {}
       }
     }
@@ -804,7 +786,7 @@
         } catch (e) {}
         slideSeq = null;
       }
-      if (Tone.Transport && Tone.Transport.state === "started") {
+      if (typeof Tone !== "undefined" && Tone.Transport && Tone.Transport.state === "started") {
         try {
           Tone.Transport.stop();
           Tone.Transport.position = 0;
@@ -828,23 +810,41 @@
       const npText = document.getElementById("now-playing-track");
       const npBpm = document.getElementById("now-playing-bpm");
       if (npText) {
-        npText.textContent = soundEnabled
-          ? `${nowPlayingLabel} · ${slide?.moodLabel || groove.zone}`
-          : `Tap Audio for ${slide?.moodLabel || groove.zone}`;
+        if (soundEnabled) {
+          npText.textContent = nowPlayingLabel || `Loading ${slide?.songQuery || groove.zone}…`;
+        } else {
+          npText.textContent = `Tap Audio for ${slide?.songQuery || groove.zone}`;
+        }
       }
       if (npBpm) {
         npBpm.textContent = `${groove.bpm} BPM`;
       }
     }
 
-    async function startSynthGrooveForSlide(slideIndex, token) {
-      await unlockAudioEngine();
+    async function startOptionalSynthFallback(slideIndex, token) {
+      if (!useSynthFallback) return;
+      try {
+        await Tone.start();
+        if (!synth) {
+          synth = new Tone.PolySynth(Tone.Synth, {
+            oscillator: { type: "triangle" },
+            envelope: { attack: 0.02, decay: 0.22, sustain: 0.14, release: 0.55 },
+            volume: -16
+          }).toDestination();
+          bassSynth = new Tone.MonoSynth({
+            oscillator: { type: "sine" },
+            envelope: { attack: 0.01, decay: 0.28, sustain: 0.22, release: 0.4 },
+            volume: -17
+          }).toDestination();
+        }
+      } catch (e) { return; }
+
       if (!soundEnabled || token !== audioRequestToken || currentSlide !== slideIndex) return;
       stopSynthLoopOnly();
 
       const groove = SLIDE_GROOVES[slideIndex % SLIDE_GROOVES.length];
       const slide = appData.slides[slideIndex];
-      nowPlayingLabel = `Zone: ${slide?.songQuery || groove.zone}`;
+      nowPlayingLabel = `Synth Zone: ${slide?.moodLabel || groove.zone}`;
 
       if (synth && Tone.Transport) {
         try {
@@ -869,93 +869,142 @@
       updateNowPlayingBadgeDom();
     }
 
+    // JSONP helper for iTunes Search API (bypasses Safari/Chrome CORS restrictions on GitHub Pages)
+    function fetchItunesJsonp(query) {
+      return new Promise((resolve) => {
+        const cbName = "_itunesCb_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
+        const script = document.createElement("script");
+        let settled = false;
+
+        const cleanup = () => {
+          if (settled) return;
+          settled = true;
+          try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+          if (script.parentNode) script.parentNode.removeChild(script);
+        };
+
+        const timer = setTimeout(() => {
+          cleanup();
+          resolve(null);
+        }, 4500);
+
+        window[cbName] = (data) => {
+          clearTimeout(timer);
+          cleanup();
+          resolve(data);
+        };
+
+        script.onerror = () => {
+          clearTimeout(timer);
+          cleanup();
+          resolve(null);
+        };
+
+        script.src = `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&media=music&entity=song&limit=3&callback=${cbName}`;
+        document.head.appendChild(script);
+      });
+    }
+
     async function fetchTrackPreviewUrl(query) {
       if (!query) return null;
       if (previewCache[query] !== undefined) return previewCache[query];
+
+      // Try standard fetch first, then JSONP fallback if CORS blocks fetch
+      let data = null;
       try {
         const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 3500);
+        const timer = setTimeout(() => controller.abort(), 3000);
         const res = await fetch(
-          `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&media=music&entity=song&limit=1`,
+          `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&media=music&entity=song&limit=3`,
           { signal: controller.signal }
         );
         clearTimeout(timer);
-        if (!res.ok) throw new Error("Network response not ok");
-        const data = await res.json();
-        if (data.results && data.results.length > 0 && data.results[0].previewUrl) {
+        if (res.ok) data = await res.json();
+      } catch (e) {}
+
+      if (!data || !data.results) {
+        data = await fetchItunesJsonp(query);
+      }
+
+      if (data && Array.isArray(data.results) && data.results.length > 0) {
+        const hit = data.results.find(r => r.previewUrl) || data.results[0];
+        if (hit && hit.previewUrl) {
           previewCache[query] = {
-            url: data.results[0].previewUrl,
-            label: `${data.results[0].artistName} — ${data.results[0].trackName}`
+            url: hit.previewUrl,
+            label: `${hit.artistName} — ${hit.trackName}`
           };
           return previewCache[query];
         }
-      } catch (e) {}
+      }
       previewCache[query] = null;
       return null;
     }
 
-    // Switches track/groove smoothly across every slide without killing the unlocked audio session
+    // Plays the actual 30-second song preview for each slide cleanly
     async function startSlideSoundtrack(slideIndex, forceReplay = false) {
       const token = ++audioRequestToken;
       const badgeEl = document.getElementById("sound-badge-text");
       const slide = appData.slides[slideIndex];
       const groove = SLIDE_GROOVES[slideIndex % SLIDE_GROOVES.length];
 
-      updateNowPlayingBadgeDom();
+      stopSynthLoopOnly();
 
       if (!soundEnabled) {
         stopAllSlideAudio();
         if (badgeEl) badgeEl.textContent = "Audio";
+        updateNowPlayingBadgeDom();
         return;
       }
 
       await unlockAudioEngine();
       if (!soundEnabled || token !== audioRequestToken || currentSlide !== slideIndex) return;
 
-      // Keep a gentle synth pulse running immediately while fetching/switching so there's never dead air after Slide 1
-      if (!forceReplay) {
-        await startSynthGrooveForSlide(slideIndex, token);
-      }
-
       if (useRealSongPreviews && slide && slide.songQuery) {
-        if (badgeEl) badgeEl.textContent = "♫ Sync…";
+        nowPlayingLabel = `Loading: ${slide.songQuery}…`;
+        if (badgeEl) badgeEl.textContent = "♫ Load…";
+        updateNowPlayingBadgeDom();
+
         const preview = await fetchTrackPreviewUrl(slide.songQuery);
         if (!soundEnabled || token !== audioRequestToken || currentSlide !== slideIndex) return;
 
         if (preview && preview.url) {
           const audio = getOrCreateSharedAudio();
           try {
-            if (audio.src !== preview.url) {
+            if (audio.src !== preview.url || forceReplay) {
+              audio.pause();
               audio.src = preview.url;
               audio.load();
             }
             audio.currentTime = 0;
-            audio.volume = 0.58;
+            audio.volume = 0.65;
             await audio.play();
             if (!soundEnabled || token !== audioRequestToken || currentSlide !== slideIndex) return;
 
-            // Hand off cleanly from fallback synth to the real 30s song preview
-            stopSynthLoopOnly();
             nowPlayingLabel = preview.label;
-            if (badgeEl) badgeEl.textContent = `♫ ${groove.bpm}bpm`;
+            if (badgeEl) badgeEl.textContent = "♫ Playing";
             updateNowPlayingBadgeDom();
             return;
           } catch (err) {
-            // If blocked or CORS/format issue occurs, keep the slide-specific Tone.js synth loop running
-            if (sharedAudioEl) sharedAudioEl.pause();
-            await startSynthGrooveForSlide(slideIndex, token);
+            nowPlayingLabel = `Tap ↻ Sync to play: ${preview.label}`;
+            if (badgeEl) badgeEl.textContent = "♫ Tap Sync";
+            updateNowPlayingBadgeDom();
+            if (useSynthFallback) await startOptionalSynthFallback(slideIndex, token);
+            return;
           }
+        } else {
+          nowPlayingLabel = `No preview found for "${slide.songQuery}"`;
+          if (badgeEl) badgeEl.textContent = "♫ N/A";
+          updateNowPlayingBadgeDom();
         }
+      }
+
+      if (useSynthFallback) {
+        await startOptionalSynthFallback(slideIndex, token);
       }
     }
 
     function playTapTick() {
-      if (!soundEnabled) return;
-      try {
-        if (synth) {
-          synth.triggerAttackRelease("G5", "32n", Tone.now(), 0.2);
-        }
-      } catch (e) {}
+      // Kept silent so UI taps never trigger weird synth bleeps
     }
 
     // DOM References
@@ -1127,7 +1176,7 @@
           <div class="flex items-center gap-2 min-w-0">
             <span class="w-2 h-2 rounded-full shrink-0 ${soundEnabled ? 'bg-emerald-400 animate-ping' : 'bg-white/35'}"></span>
             <span id="now-playing-track" class="text-[11px] font-semibold text-white/90 truncate">
-              ${soundEnabled ? `${nowPlayingLabel} · ${slide.moodLabel || 'Groove'}` : `Tap Audio for ${slide.moodLabel || 'Slide Music'}`}
+              ${soundEnabled ? (nowPlayingLabel || `Loading ${slide.songQuery}…`) : `Tap Audio: ${slide.songQuery}`}
             </span>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
@@ -1948,16 +1997,42 @@
       }
     }
 
-    const tapPrev = document.getElementById("tap-prev");
-    const tapNext = document.getElementById("tap-next");
+    // Clean tap-to-advance on #slide-stage that NEVER blocks vertical scrolling
+    let stagePointerStartX = 0;
+    let stagePointerStartY = 0;
+    let stagePointerStartTime = 0;
 
-    tapPrev.addEventListener("pointerdown", handlePressStart);
-    tapPrev.addEventListener("pointerup", (e) => handlePressEnd(e, "prev"));
-    tapPrev.addEventListener("pointercancel", () => { isHolding = false; syncPauseIcons(); });
+    slideStage.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button, a, input, textarea, select, label")) return;
+      if (soundEnabled) unlockAudioEngine();
+      stagePointerStartX = e.clientX;
+      stagePointerStartY = e.clientY;
+      stagePointerStartTime = performance.now();
+      isHolding = true;
+      syncPauseIcons();
+    });
 
-    tapNext.addEventListener("pointerdown", handlePressStart);
-    tapNext.addEventListener("pointerup", (e) => handlePressEnd(e, "next"));
-    tapNext.addEventListener("pointercancel", () => { isHolding = false; syncPauseIcons(); });
+    slideStage.addEventListener("pointerup", (e) => {
+      const heldMs = performance.now() - stagePointerStartTime;
+      const dx = Math.abs(e.clientX - stagePointerStartX);
+      const dy = Math.abs(e.clientY - stagePointerStartY);
+      isHolding = false;
+      syncPauseIcons();
+
+      if (e.target.closest("button, a, input, textarea, select, label")) return;
+      // Only treat as a slide-flip tap if the finger barely moved (< 10px) and was a quick tap (< 250ms)
+      if (heldMs < 250 && dx < 10 && dy < 10) {
+        const rect = slideStage.getBoundingClientRect();
+        const relX = (e.clientX - rect.left) / rect.width;
+        if (relX < 0.25) prevSlide();
+        else nextSlide();
+      }
+    });
+
+    slideStage.addEventListener("pointercancel", () => {
+      isHolding = false;
+      syncPauseIcons();
+    });
 
     navPrev.addEventListener("click", () => goToSlide(Math.max(0, currentSlide - 1)));
     navNext.addEventListener("click", () => nextSlide());
